@@ -1,0 +1,57 @@
+.canvas {
+  --pele-bg: var(--card);
+  --pele-fg: var(--card-foreground);
+  --pele-fg-on-light: var(--primary-foreground);
+  --pele-fg-on-dark: var(--card-foreground);
+  --pele-muted: var(--muted-foreground);
+  --pele-line: var(--foreground);
+  --pele-surface: var(--muted);
+  --pele-surface-alt: var(--accent);
+  --pele-border: var(--muted-foreground);
+  --pele-accent: var(--primary);
+  --pele-critical: var(--destructive);
+  --pele-font: var(--font-mona-sans), sans-serif;
+  --pele-radius: var(--radius);
+
+  --pele-zoom-top: auto;
+  --pele-zoom-right: 0.5rem;
+  --pele-zoom-bottom: 0.5rem;
+
+  position: relative;
+  min-width: 0;
+}
+
+.canvas > svg {
+  margin-inline: auto;
+}
+
+.canvas[aria-hidden="true"] {
+  height: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.canvas > [class~="pele-error"] {
+  display: none;
+}
+
+.canvas:not([aria-hidden="true"]):has(> [class~="pele-zoom"]:not([hidden])) {
+  padding-bottom: 3.75rem;
+}
+
+.canvas > [class~="pele-zoom"] {
+  /* biome-ignore lint/complexity/noImportantStyles: Override Pele's inline control layout. */
+  flex-direction: row !important;
+}
+
+.canvas > [class~="pele-zoom"] > button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.canvas :is(svg, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}

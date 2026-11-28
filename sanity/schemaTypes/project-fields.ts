@@ -1,5 +1,55 @@
 import { defineArrayMember, defineField } from 'sanity';
 
+import { MAX_DIAGRAM_SOURCE_LENGTH } from '@/lib/diagram';
+
+const validateDiagramSource = async (
+  source?: string | null,
+): Promise<true | string> => {
+  if (source == null) return true;
+
+  if (!source.trim()) {
+    return 'Enter a Mermaid diagram.';
+  }
+
+  if (source.length > MAX_DIAGRAM_SOURCE_LENGTH) {
+    return 'The diagram is too large. Simplify its content.';
+  }
+
+  const pele = await import('pele/lazy').catch(() => null);
+
+  if (!pele) {
+    return 'Could not validate the diagram. Try again.';
+  }
+
+  const { detectType, load, parse, PeleError } = pele;
+
+  try {
+    const type = detectType(source);
+
+    if (!type || !(await load(type))) {
+      return 'Use a supported Mermaid diagram type.';
+    }
+
+    parse(source, {
+      limit: MAX_DIAGRAM_SOURCE_LENGTH,
+    });
+
+    return true;
+  } catch (error) {
+    if (error instanceof PeleError) {
+      if (error.code === 'limit') {
+        return 'Simplify the diagram.';
+      }
+
+      return error.line
+        ? `Check the Mermaid syntax on line ${error.line}.`
+        : 'Check the Mermaid syntax and diagram structure.';
+    }
+
+    return 'Could not validate the diagram. Try again.';
+  }
+};
+
 interface AssetReference {
   asset?: {
     _ref?: string;
@@ -17,6 +67,7 @@ interface ProjectStoryDocument {
 }
 
 const SINGLETON_SECTIONS = new Set([
+  'detailCover',
   'detailOverview',
   'detailVideo',
   'detailGallery',
@@ -104,6 +155,63 @@ export const projectDetailSections = defineField({
         prepare: ({ title }) => ({
           title: title || 'Text',
           subtitle: 'Rich text',
+        }),
+      },
+    }),
+
+    defineArrayMember({
+      name: 'detailCover',
+      title: 'Project Cover',
+      type: 'object',
+
+      fields: [
+        headingField('Optional. The cover can appear without a heading.'),
+      ],
+
+      preview: {
+        select: { title: 'title' },
+        prepare: ({ title }) => ({
+          title: title || 'Project Cover',
+          subtitle: 'Project cover image',
+        }),
+      },
+    }),
+
+    defineArrayMember({
+      name: 'detailDiagram',
+      title: 'Diagram',
+      type: 'object',
+      description: 'A diagram written in Mermaid.',
+
+      fields: [
+        headingField('Optional. The diagram can appear without a heading.'),
+
+        defineField({
+          name: 'source',
+          title: 'Mermaid Source',
+          type: 'text',
+          rows: 10,
+          description:
+            'Paste Mermaid syntax without Markdown fences. Use accTitle and accDescr for accessibility. Links and external images are disabled.',
+          validation: (Rule) => Rule.required().custom(validateDiagramSource),
+        }),
+
+        defineField({
+          name: 'caption',
+          title: 'Caption',
+          type: 'string',
+          description: 'Optional context shown below the diagram.',
+        }),
+      ],
+
+      preview: {
+        select: {
+          title: 'title',
+          caption: 'caption',
+        },
+        prepare: ({ title, caption }) => ({
+          title: title?.trim() || 'Diagram',
+          subtitle: caption?.trim() || 'Mermaid diagram',
         }),
       },
     }),

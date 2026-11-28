@@ -202,7 +202,7 @@ export const projectType = defineType({
                     parent as { asset?: { _ref?: string } } | undefined
                   )?.asset?._ref;
 
-                  return asset && !value
+                  return asset && !value?.trim()
                     ? 'Alternative text is required when an image is uploaded.'
                     : true;
                 }),

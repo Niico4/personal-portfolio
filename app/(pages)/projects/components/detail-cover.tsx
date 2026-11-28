@@ -9,22 +9,34 @@ interface DetailCoverProps {
   image: DetailCoverType;
 }
 
-const getCropRect = (image: DetailCoverType) => {
+const getCroppedImage = (image: DetailCoverType): DetailCoverType => {
   const { crop } = image;
 
   if (!crop) return image;
 
-  const { top, bottom, left, right } = crop;
+  const x = Math.round(crop.left * image.width);
+  const y = Math.round(crop.top * image.height);
 
-  if (!top && !bottom && !left && !right) return image;
+  const endX = Math.round((1 - crop.right) * image.width);
+  const endY = Math.round((1 - crop.bottom) * image.height);
 
-  const width = Math.round((1 - left - right) * image.width);
-  const height = Math.round((1 - top - bottom) * image.height);
+  const width = endX - x;
+  const height = endY - y;
 
-  if (width <= 0 || height <= 0) return image;
+  if (
+    x < 0 ||
+    y < 0 ||
+    endX > image.width ||
+    endY > image.height ||
+    !(width > 0) ||
+    !(height > 0)
+  ) {
+    return image;
+  }
 
-  const x = Math.round(left * image.width);
-  const y = Math.round(top * image.height);
+  if (x === 0 && y === 0 && width === image.width && height === image.height) {
+    return image;
+  }
 
   return {
     ...image,
@@ -35,7 +47,7 @@ const getCropRect = (image: DetailCoverType) => {
 };
 
 export const DetailCover = ({ title, image }: DetailCoverProps) => {
-  const view = getCropRect(image);
+  const view = getCroppedImage(image);
   const alt = image.alt?.trim() || `Portada de ${title}`;
   const caption = image.caption?.trim();
 
@@ -45,10 +57,8 @@ export const DetailCover = ({ title, image }: DetailCoverProps) => {
         src={view.url}
         width={view.width}
         height={view.height}
-        sizes="(min-width: 760px) 680px, calc(100vw - 3rem)"
         alt={alt}
-        preload
-        className="h-auto w-full rounded-xl"
+        className="h-auto w-full rounded-xl [image-rendering:auto]"
       />
 
       <span className="flex min-h-11 items-center justify-between gap-[0.65rem] text-[0.8rem] text-muted-foreground">

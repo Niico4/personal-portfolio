@@ -70,6 +70,12 @@ export interface DetailTextSection extends DetailSectionBase {
   body: PortableTextBlock[];
 }
 
+export interface DetailDiagramSection extends DetailSectionBase {
+  _type: 'detailDiagram';
+  source: string | null;
+  caption: string | null;
+}
+
 export interface DetailImageGroupSection extends DetailSectionBase {
   _type: 'detailImageGroup';
   images: ProjectImage[];
@@ -87,9 +93,15 @@ export interface DetailTechnologiesSection extends DetailSectionBase {
   _type: 'detailTechnologies';
 }
 
+export interface DetailCoverSection extends DetailSectionBase {
+  _type: 'detailCover';
+}
+
 export type DetailSection =
+  | DetailCoverSection
   | DetailOverviewSection
   | DetailTextSection
+  | DetailDiagramSection
   | DetailImageGroupSection
   | DetailVideoSection
   | DetailGallerySection

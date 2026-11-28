@@ -1,0 +1,1 @@
+export const MAX_DIAGRAM_SOURCE_LENGTH = 10_000;

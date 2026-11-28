@@ -8,17 +8,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { DetailCover } from '@/(pages)/projects/components/detail-cover';
 import { ProjectSections } from '@/(pages)/projects/components/project-sections';
 import {
   getProjectDetailBySlug,
   getProjectList,
 } from '@/sanity/lib/fetchers/project.fetcher';
-import type {
-  DetailCover as DetailCoverType,
-  ProjectDetailType,
-  ProjectListItem,
-} from '@/sanity/lib/types/project.type';
+import type { ProjectListItem } from '@/sanity/lib/types/project.type';
 import { createPageMetadata } from '@/utils/seo/create-page-metadata';
 
 type Props = {
@@ -31,34 +26,6 @@ const getAdjacentProjects = (projects: ProjectListItem[], slug: string) => {
   return {
     previousProject: index > 0 ? projects[index - 1] : null,
     nextProject: index >= 0 ? (projects[index + 1] ?? null) : null,
-  };
-};
-
-const getDetailCover = ({
-  detailCover,
-  media,
-}: ProjectDetailType): DetailCoverType | null => {
-  if (detailCover) return detailCover;
-
-  const { coverURL, coverWidth, coverHeight } = media;
-
-  if (
-    !coverURL ||
-    coverWidth === null ||
-    coverHeight === null ||
-    coverWidth <= 0 ||
-    coverHeight <= 0
-  ) {
-    return null;
-  }
-
-  return {
-    url: coverURL,
-    width: coverWidth,
-    height: coverHeight,
-    crop: null,
-    alt: null,
-    caption: null,
   };
 };
 
@@ -79,6 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? {
           url: project.media.coverURL,
           alt: `Vista previa de ${project.title}`,
+          width: project.media.coverWidth ?? undefined,
+          height: project.media.coverHeight ?? undefined,
         }
       : undefined,
   });
@@ -97,7 +66,6 @@ export default async function ProjectDetailPage({ params }: Props) {
   const { title, shortDescription, media } = project;
 
   const { previousProject, nextProject } = getAdjacentProjects(projects, slug);
-  const cover = getDetailCover(project);
 
   const resources = [
     { label: 'Diseño en Figma', url: media.figmaUrl },
@@ -150,15 +118,13 @@ export default async function ProjectDetailPage({ params }: Props) {
         )}
       </header>
 
-      {cover && <DetailCover title={title} image={cover} />}
-
       <ProjectSections project={project} />
 
-      <nav
-        aria-label="Navegación entre proyectos"
-        className="mt-8 border-t border-border pt-[1.2rem]"
-      >
-        {(previousProject || nextProject) && (
+      {(previousProject || nextProject) && (
+        <nav
+          aria-label="Navegación entre proyectos"
+          className="mt-8 border-t border-border pt-[1.2rem]"
+        >
           <div className="grid gap-4 min-[541px]:grid-cols-2">
             {previousProject && (
               <Link
@@ -204,8 +170,8 @@ export default async function ProjectDetailPage({ params }: Props) {
               </Link>
             )}
           </div>
-        )}
-      </nav>
+        </nav>
+      )}
     </article>
   );
 }
