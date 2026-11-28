@@ -7,9 +7,13 @@ import { ProjectShowcase } from '@/(pages)/projects/components/project-showcase'
 import { PortableTextContent } from '@/components/common/portable-text-content';
 import { cn } from '@/lib/utils';
 import type {
+  DetailCover as DetailCoverType,
   DetailSection,
   ProjectDetailType,
 } from '@/sanity/lib/types/project.type';
+
+import { DetailCover } from './detail-cover';
+import { ProjectDiagram } from './diagram/project-diagram';
 
 interface ProjectDetailSectionProps {
   section: DetailSection;
@@ -42,39 +46,66 @@ const sectionTitleClassName =
 
 const proseClassName = 'max-w-[62ch] text-base text-pretty text-neutral-300';
 
+const captionClassName =
+  'mt-2 text-[clamp(0.72rem,2vw,0.86rem)] text-muted-foreground';
+
+const getDetailCover = ({
+  detailCover,
+  media,
+}: ProjectDetailType): DetailCoverType | null => {
+  if (detailCover) return detailCover;
+
+  const { coverURL, coverWidth, coverHeight } = media;
+
+  if (
+    !coverURL ||
+    coverWidth === null ||
+    coverHeight === null ||
+    coverWidth <= 0 ||
+    coverHeight <= 0
+  ) {
+    return null;
+  }
+
+  return {
+    url: coverURL,
+    width: coverWidth,
+    height: coverHeight,
+    crop: null,
+    alt: null,
+    caption: null,
+  };
+};
+
 const ProjectImageGroup = ({
   section,
   projectTitle,
 }: ProjectImageGroupProps) => {
   const title = section.title?.trim();
 
-  const images = section.images.filter(
-    ({ url, width, height }) => url && width > 0 && height > 0,
-  );
+  const { images } = section;
 
   if (!images.length) return null;
+
+  const hasMultipleImages = images.length > 1;
 
   return (
     <section className={sectionClassName}>
       {title && <h2 className={sectionTitleClassName}>{title}</h2>}
 
-      <div className="flex flex-wrap items-start gap-(--space) [--space:clamp(0.5rem,2vw,1.5rem)]">
+      <div
+        className={cn(
+          'grid grid-cols-1 items-start gap-[clamp(0.5rem,2vw,1.5rem)]',
+          hasMultipleImages && 'min-[541px]:grid-cols-2',
+        )}
+      >
         {images.map((image, index) => {
-          const portrait = image.width < image.height;
           const caption = image.caption?.trim();
           const alt =
             image.alt?.trim() || `Imagen ${index + 1} de ${projectTitle}`;
 
           return (
-            <figure
-              key={image.id}
-              className={cn(
-                'min-w-0 shrink grow',
-                portrait
-                  ? 'max-w-[calc((100%-var(--space))/2)] basis-[max(5.5rem,calc((100%-2*var(--space))/3))] only:max-w-[min(100%,22rem)] only:basis-full'
-                  : 'basis-full',
-              )}
-            >
+            <figure key={image.id} className="min-w-0">
               <ImageZoom image={image} alt={alt} label={caption || alt}>
                 <Image
                   src={image.url}
@@ -82,11 +113,11 @@ const ProjectImageGroup = ({
                   width={image.width}
                   height={image.height}
                   sizes={
-                    portrait
-                      ? '(min-width: 760px) 340px, 50vw'
+                    hasMultipleImages
+                      ? '(min-width: 760px) 340px, (min-width: 541px) calc(50vw - 1.75rem), calc(100vw - 3rem)'
                       : '(min-width: 760px) 680px, calc(100vw - 3rem)'
                   }
-                  className="h-auto w-full rounded-[0.4rem]"
+                  className="h-auto w-full rounded-[0.4rem] [image-rendering:auto]"
                 />
 
                 <span className="pointer-events-none absolute right-[0.3rem] bottom-[0.3rem] grid size-[1.65rem] place-items-center rounded-sm bg-background text-foreground group-hover/zoom:text-primary group-focus-visible/zoom:text-primary group-active/zoom:text-primary">
@@ -95,9 +126,7 @@ const ProjectImageGroup = ({
               </ImageZoom>
 
               {caption && (
-                <figcaption className="mt-2 text-[clamp(0.72rem,2vw,0.86rem)] text-muted-foreground">
-                  {caption}
-                </figcaption>
+                <figcaption className={captionClassName}>{caption}</figcaption>
               )}
             </figure>
           );
@@ -109,6 +138,7 @@ const ProjectImageGroup = ({
 
 const ProjectTechnologies = ({ title, groups }: ProjectTechnologiesProps) => {
   const availableGroups = groups
+    .filter((group) => group?.id && group?.name)
     .map((group) => ({
       ...group,
       technologies: group.technologies.filter(
@@ -154,8 +184,21 @@ export const ProjectDetailSection = ({
   const title = section.title?.trim();
 
   switch (section._type) {
+    case 'detailCover': {
+      const cover = getDetailCover(project);
+
+      if (!cover) return null;
+
+      return (
+        <div>
+          {title && <h2 className={sectionTitleClassName}>{title}</h2>}
+
+          <DetailCover title={project.title} image={cover} />
+        </div>
+      );
+    }
     case 'detailOverview':
-      if (!project.description?.length) return null;
+      if (!project.description.length) return null;
 
       return (
         <section className={sectionClassName}>
@@ -171,7 +214,7 @@ export const ProjectDetailSection = ({
       );
 
     case 'detailText':
-      if (!section.body?.length) return null;
+      if (!section.body.length) return null;
 
       return (
         <section className={sectionClassName}>
@@ -188,6 +231,27 @@ export const ProjectDetailSection = ({
       return (
         <ProjectImageGroup section={section} projectTitle={project.title} />
       );
+
+    case 'detailDiagram': {
+      const caption = section.caption?.trim();
+
+      return (
+        <section className={sectionClassName}>
+          {title && <h2 className={sectionTitleClassName}>{title}</h2>}
+
+          <figure className="min-w-0">
+            <ProjectDiagram
+              source={section.source}
+              label={title || caption || `Diagrama de ${project.title}`}
+            />
+
+            {caption && (
+              <figcaption className={captionClassName}>{caption}</figcaption>
+            )}
+          </figure>
+        </section>
+      );
+    }
 
     case 'detailVideo':
       if (!project.media.demoVideoURL) return null;
@@ -213,9 +277,7 @@ export const ProjectDetailSection = ({
       );
 
     case 'detailGallery': {
-      const gallery = project.media.gallery.filter(
-        ({ url, width, height }) => url && width > 0 && height > 0,
-      );
+      const { gallery } = project.media;
 
       if (!gallery.length) return null;
 

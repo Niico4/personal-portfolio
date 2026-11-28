@@ -16,11 +16,14 @@ const PROJECT_COVER_FIELDS = `
 
 const PROJECT_IMAGE_FIELDS = `
   "id": _key,
-  "url": asset->url,
   "alt": coalesce(alt, ""),
   caption,
-  "width": asset->metadata.dimensions.width,
-  "height": asset->metadata.dimensions.height
+
+  ...(asset->{
+    url,
+    "width": metadata.dimensions.width,
+    "height": metadata.dimensions.height
+  })
 `;
 
 const VALID_IMAGE_FILTER = `
@@ -56,14 +59,21 @@ export const PROJECT_DETAIL_QUERY = groq`
 
     "description": coalesce(description, []),
 
-    "technologyGroups": coalesce(technologyGroups[]{
-      "id": _key,
-      name,
-      "technologies": coalesce(technologies[]->{
-        "id": _id,
-        name
-      }, [])
-    }, []),
+    "technologyGroups": coalesce(
+      (technologyGroups[]{
+        "id": _key,
+        name,
+
+        "technologies": coalesce(
+          (technologies[]->)[defined(_id) && defined(name)]{
+            "id": _id,
+            name
+          },
+          []
+        )
+      })[defined(id) && defined(name) && count(technologies) > 0],
+      []
+    ),
 
     "media": {
       ${PROJECT_COVER_FIELDS},
@@ -101,6 +111,11 @@ export const PROJECT_DETAIL_QUERY = groq`
 
       _type == "detailText" => {
         "body": coalesce(body, [])
+      },
+
+      _type == "detailDiagram" => {
+        source,
+        caption
       },
 
       _type == "detailImageGroup" => {

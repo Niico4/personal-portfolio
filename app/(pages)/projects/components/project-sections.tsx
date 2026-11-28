@@ -5,10 +5,10 @@ import type {
 
 import { ProjectDetailSection } from './project-detail';
 
-const fallbackSections = (project: ProjectDetailType): DetailSection[] => {
+const getFallbackSections = (project: ProjectDetailType): DetailSection[] => {
   const sections: DetailSection[] = [];
 
-  if (project.description?.length) {
+  if (project.description.length > 0) {
     sections.push({
       _key: 'fallback-overview',
       _type: 'detailOverview',
@@ -30,9 +30,7 @@ const fallbackSections = (project: ProjectDetailType): DetailSection[] => {
     });
   }
 
-  if (
-    project.technologyGroups.some(({ technologies }) => technologies.length > 0)
-  ) {
+  if (project.technologyGroups.length > 0) {
     sections.push({
       _key: 'fallback-technologies',
       _type: 'detailTechnologies',
@@ -44,12 +42,12 @@ const fallbackSections = (project: ProjectDetailType): DetailSection[] => {
 };
 
 const resolveSections = (project: ProjectDetailType): DetailSection[] => {
-  const sections = project.detailSections ?? [];
+  const sections = project.detailSections;
   const present = new Set(sections.map(({ _type }) => _type));
 
   return [
     ...sections,
-    ...fallbackSections(project).filter(({ _type }) => !present.has(_type)),
+    ...getFallbackSections(project).filter(({ _type }) => !present.has(_type)),
   ];
 };
 
