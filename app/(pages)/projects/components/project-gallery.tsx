@@ -17,15 +17,11 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import type { ProjectType } from '@/sanity/lib/types/project.type';
+
+import { ImageViewer, viewerDialogClass } from './image-viewer';
 
 interface ProjectGalleryProps {
   title: string;
@@ -148,8 +144,15 @@ export const ProjectGallery = ({ title, images }: ProjectGalleryProps) => {
       </figure>
 
       <DialogContent
-        className="max-h-[94dvh] w-[94vw] max-w-none gap-4 overflow-y-auto p-3 sm:max-w-6xl sm:p-5"
+        showCloseButton={false}
+        overlayClassName="bg-background/94 supports-backdrop-filter:backdrop-blur-none"
+        className={viewerDialogClass}
         onKeyDown={(event) => {
+          if (
+            event.target instanceof HTMLElement &&
+            event.target.closest('section[tabindex]')
+          )
+            return;
           if (event.key === 'ArrowLeft') {
             event.preventDefault();
             api?.scrollPrev(true);
@@ -161,121 +164,70 @@ export const ProjectGallery = ({ title, images }: ProjectGalleryProps) => {
           }
         }}
       >
-        <div className="space-y-1 pr-8">
-          <DialogTitle className="text-base font-medium">{title}</DialogTitle>
+        <ImageViewer
+          image={selectedImage}
+          alt={selectedImage.alt}
+          label={selectedImage.caption || title}
+          navigation={
+            hasMultipleImages && (
+              <div className="flex max-w-full flex-wrap items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Imagen anterior"
+                  disabled={!api || current === 0}
+                  onClick={() => api?.scrollPrev(true)}
+                  className="rounded-lg"
+                >
+                  <IconChevronLeft aria-hidden="true" stroke={1.5} />
+                </Button>
 
-          <DialogDescription className="text-xs text-fg-muted">
-            Galería del proyecto
-          </DialogDescription>
-        </div>
+                <div
+                  role="status"
+                  className="flex max-w-full flex-wrap items-center gap-2"
+                >
+                  <div className="flex max-w-full flex-wrap items-center gap-1.5">
+                    {images.map((image, index) => (
+                      <button
+                        key={image.id}
+                        type="button"
+                        aria-label={`Ir a la imagen ${index + 1}`}
+                        aria-current={index === current ? 'true' : undefined}
+                        onClick={() => api?.scrollTo(index, true)}
+                        className="flex h-6 items-center rounded-full px-0.5 focus-visible:outline-2 focus-visible:outline-ring"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'h-1.5 rounded-full motion-safe:transition-[width,background-color] motion-safe:duration-200',
+                            index === current
+                              ? 'w-4 bg-fg-default'
+                              : 'w-1.5 bg-fg-muted/40',
+                          )}
+                        />
+                      </button>
+                    ))}
+                  </div>
 
-        <div className="relative flex min-w-0 items-center justify-center">
-          <Image
-            src={selectedImage.url}
-            alt={selectedImage.alt}
-            width={selectedImage.width}
-            height={selectedImage.height}
-            sizes="(min-width: 1280px) 1100px, 90vw"
-            className="h-auto max-h-[65dvh] w-auto max-w-full rounded-lg object-contain sm:max-h-[72dvh]"
-          />
-
-          {hasMultipleImages && (
-            <>
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Imagen anterior"
-                disabled={!api || current === 0}
-                onClick={() => api?.scrollPrev(true)}
-                className="absolute left-2 hidden rounded-full bg-background/80 backdrop-blur-md sm:inline-flex"
-              >
-                <IconChevronLeft
-                  aria-hidden="true"
-                  stroke={1.5}
-                  className="size-5"
-                />
-              </Button>
-
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Imagen siguiente"
-                disabled={!api || current >= images.length - 1}
-                onClick={() => api?.scrollNext(true)}
-                className="absolute right-2 hidden rounded-full bg-background/80 backdrop-blur-md sm:inline-flex"
-              >
-                <IconChevronRight
-                  aria-hidden="true"
-                  stroke={1.5}
-                  className="size-5"
-                />
-              </Button>
-            </>
-          )}
-        </div>
-
-        <div className="flex flex-col items-center gap-3">
-          {hasMultipleImages && (
-            <div className="flex items-center gap-3">
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Imagen anterior"
-                disabled={!api || current === 0}
-                onClick={() => api?.scrollPrev(true)}
-                className="rounded-lg sm:hidden"
-              >
-                <IconChevronLeft aria-hidden="true" stroke={1.5} />
-              </Button>
-
-              <div role="status" className="flex items-center gap-3">
-                <div className="flex items-center gap-1.5">
-                  {images.map((image, index) => (
-                    <button
-                      key={image.id}
-                      type="button"
-                      aria-label={`Ir a la imagen ${index + 1}`}
-                      aria-current={index === current ? 'true' : undefined}
-                      onClick={() => api?.scrollTo(index, true)}
-                      className="flex h-6 items-center rounded-full px-0.5 focus-visible:outline-2 focus-visible:outline-ring"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          'h-1.5 rounded-full motion-safe:transition-[width,background-color] motion-safe:duration-200',
-                          index === current
-                            ? 'w-4 bg-fg-default'
-                            : 'w-1.5 bg-fg-muted/40',
-                        )}
-                      />
-                    </button>
-                  ))}
+                  <span className="text-xs text-fg-muted tabular-nums">
+                    {counter}
+                  </span>
                 </div>
 
-                <span className="text-xs text-fg-muted tabular-nums">
-                  {counter}
-                </span>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Imagen siguiente"
+                  disabled={!api || current >= images.length - 1}
+                  onClick={() => api?.scrollNext(true)}
+                  className="rounded-lg"
+                >
+                  <IconChevronRight aria-hidden="true" stroke={1.5} />
+                </Button>
               </div>
-
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Imagen siguiente"
-                disabled={!api || current >= images.length - 1}
-                onClick={() => api?.scrollNext(true)}
-                className="rounded-lg sm:hidden"
-              >
-                <IconChevronRight aria-hidden="true" stroke={1.5} />
-              </Button>
-            </div>
-          )}
-
-          {selectedImage.caption && (
-            <p className="text-center text-sm text-fg-secondary">
-              {selectedImage.caption}
-            </p>
-          )}
-        </div>
+            )
+          }
+        />
       </DialogContent>
     </Dialog>
   );
