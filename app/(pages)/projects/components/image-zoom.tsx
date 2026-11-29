@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 import type { ProjectImageSource } from '@/sanity/lib/types/project.type';
 
 import { ImageViewer, viewerDialogClass } from './image-viewer';
@@ -31,8 +32,8 @@ export const ImageZoom = ({
     </DialogTrigger>
     <DialogContent
       showCloseButton={false}
-      overlayClassName="bg-background/94 supports-backdrop-filter:backdrop-blur-none motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none"
-      className={viewerDialogClass}
+      overlayClassName="..."
+      className={cn(viewerDialogClass, 'pointer-events-none')}
     >
       <ImageViewer image={image} alt={alt} label={caption || label} />
     </DialogContent>

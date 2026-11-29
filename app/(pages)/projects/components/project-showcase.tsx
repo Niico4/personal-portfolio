@@ -1,6 +1,7 @@
 import { IconMovie } from '@tabler/icons-react';
 import Image from 'next/image';
 
+import { urlFor } from '@/sanity/lib/image';
 import type { ProjectType } from '@/sanity/lib/types/project.type';
 
 import { ProjectGallery } from './project-gallery';
@@ -19,11 +20,22 @@ export const ProjectShowcase = ({
   const { coverURL, demoVideoURL, gallery } = media;
 
   if (demoVideoURL) {
+    const posterURL = coverURL
+      ? urlFor(coverURL)
+          .width(1408)
+          .height(792)
+          .fit('crop')
+          .crop('center')
+          .quality(85)
+          .auto('format')
+          .url()
+      : undefined;
+
     return (
       <figure className="flex flex-col gap-2">
         <video
           src={demoVideoURL}
-          poster={coverURL ?? undefined}
+          poster={posterURL}
           aria-label={`Video demostrativo de ${title}`}
           controls
           muted

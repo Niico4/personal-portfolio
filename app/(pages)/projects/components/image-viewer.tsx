@@ -8,7 +8,7 @@ import { DialogClose, DialogTitle } from '@/components/ui/dialog';
 import type { ProjectImageSource } from '@/sanity/lib/types/project.type';
 
 export const viewerDialogClass =
-  'h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-none grid-rows-[minmax(0,1fr)] gap-0 rounded-none bg-transparent p-0 text-foreground ring-0 sm:max-w-none motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none';
+  'pointer-events-none h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-none grid-rows-[minmax(0,1fr)] gap-0 rounded-none bg-transparent p-0 text-foreground ring-0 sm:max-w-none motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none';
 
 export function ImageViewer({
   image,
@@ -60,7 +60,7 @@ export function ImageViewer({
       <div
         ref={controls}
         style={{ width: visibleWidth || '100%' }}
-        className="flex max-h-full max-w-full min-w-min shrink-0 flex-wrap items-center justify-between gap-x-3 overflow-auto bg-background py-1"
+        className="pointer-events-auto flex max-h-full max-w-full min-w-min shrink-0 flex-wrap items-center justify-between gap-x-3 overflow-auto bg-background py-1"
       >
         <DialogTitle className="min-w-0 text-sm leading-snug font-normal wrap-anywhere">
           {label}
@@ -88,7 +88,7 @@ export function ImageViewer({
         aria-label="Imagen ampliada"
         tabIndex={detail ? 0 : undefined}
         style={{ width: visibleWidth, maxHeight: space.height }}
-        className="min-h-0 overflow-auto overscroll-contain bg-background"
+        className="pointer-events-auto min-h-0 overflow-auto overscroll-contain bg-background"
       >
         {fit > 0 && (
           <Image

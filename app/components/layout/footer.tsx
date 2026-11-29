@@ -27,7 +27,7 @@ export const Footer = () => {
             type="button"
             variant="outline"
             size="xs"
-            className="rounded-full text-fg-muted"
+            className="cursor-pointer rounded-full text-fg-muted"
             aria-label="Volver arriba"
             onClick={() => window.scrollTo({ top: 0 })}
           >
