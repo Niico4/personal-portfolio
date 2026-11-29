@@ -52,7 +52,12 @@ export const DetailCover = ({ title, image }: DetailCoverProps) => {
   const caption = image.caption?.trim();
 
   return (
-    <ImageZoom image={image} alt={alt} label={`Portada de ${title}`}>
+    <ImageZoom
+      image={image}
+      alt={alt}
+      label={`Portada de ${title}`}
+      caption={caption}
+    >
       <Image
         src={view.url}
         width={view.width}

@@ -31,25 +31,25 @@ const getAdjacentProjects = (projects: ProjectListItem[], slug: string) => {
 
 const resourceLinkClassName =
   'flex min-h-11 items-center gap-[0.3rem] text-[0.85rem] text-muted-foreground hover:text-primary active:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring';
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectDetailBySlug(slug);
 
   if (!project) notFound();
 
+  const path = `/projects/${encodeURIComponent(project.slug)}` as const;
+
   return createPageMetadata({
     title: project.title,
     description: project.shortDescription,
-    path: `/projects/${project.slug}`,
-    image: project.media.coverURL
-      ? {
-          url: project.media.coverURL,
-          alt: `Vista previa de ${project.title}`,
-          width: project.media.coverWidth ?? undefined,
-          height: project.media.coverHeight ?? undefined,
-        }
-      : undefined,
+    path,
+    image: {
+      url: `${path}/opengraph-image`,
+      alt: `Vista previa de ${project.title}`,
+      width: 1200,
+      height: 630,
+      type: 'image/png',
+    },
   });
 }
 
