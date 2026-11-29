@@ -86,6 +86,7 @@ export const HomeView = async () => {
             <li>
               <a
                 href={`mailto:${email}`}
+                data-analytics-event="contact_clicked"
                 className={cn(contactLinkClassName, 'text-foreground')}
               >
                 <IconMail size={17} aria-hidden="true" />
@@ -100,6 +101,8 @@ export const HomeView = async () => {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-analytics-event="social_link_clicked"
+                data-platform="github"
                 className={contactLinkClassName}
               >
                 GitHub
@@ -113,6 +116,8 @@ export const HomeView = async () => {
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-analytics-event="social_link_clicked"
+                data-platform="linkedin"
                 className={contactLinkClassName}
               >
                 LinkedIn
@@ -129,6 +134,7 @@ export const HomeView = async () => {
                 }
                 target={isResumeFile ? undefined : '_blank'}
                 rel={isResumeFile ? undefined : 'noopener noreferrer'}
+                data-analytics-event="resume_clicked"
                 className={cn(
                   contactLinkClassName,
                   'before:mr-[0.55rem] before:h-[1em] before:w-px before:bg-border',
