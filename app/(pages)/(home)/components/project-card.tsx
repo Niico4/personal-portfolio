@@ -26,19 +26,16 @@ export const ProjectCard = ({ project }: ProjectPreviewType) => {
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-3 pt-[0.85rem] pb-[0.2rem]">
+      <div className="flex items-start justify-between gap-3 pt-[0.85rem] pb-[0.2rem]">
         <h3 className="min-w-0 font-display text-[clamp(1.2rem,3vw,1.45rem)] leading-tight font-semibold tracking-[-0.035em] wrap-anywhere">
           {title}
         </h3>
 
-        <span className="flex shrink-0 items-center gap-1 text-[0.78rem] text-muted-foreground group-hover:text-primary group-focus-visible:text-primary">
-          Ver proyecto
-          <IconArrowUpRight
-            size={15}
-            aria-hidden="true"
-            className="motion-safe:transition-transform motion-safe:duration-180 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5"
-          />
-        </span>
+        <IconArrowUpRight
+          size={18}
+          aria-hidden="true"
+          className="mt-1 shrink-0 text-muted-foreground group-hover:text-primary group-focus-visible:text-primary motion-safe:transition-[translate,color] motion-safe:duration-180 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+        />
       </div>
 
       <p className="line-clamp-2 max-w-[58ch] text-[0.94rem] leading-[1.55] text-pretty text-neutral-300">
