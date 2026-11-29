@@ -68,9 +68,21 @@ export default async function ProjectDetailPage({ params }: Props) {
   const { previousProject, nextProject } = getAdjacentProjects(projects, slug);
 
   const resources = [
-    { label: 'Diseño en Figma', url: media.figmaUrl },
-    { label: 'Repositorio', url: media.repositoryUrl },
-    { label: 'Abrir demo', url: media.liveUrl },
+    {
+      label: 'Diseño en Figma',
+      url: media.figmaUrl,
+      type: 'figma',
+    },
+    {
+      label: 'Repositorio',
+      url: media.repositoryUrl,
+      type: 'repository',
+    },
+    {
+      label: 'Abrir demo',
+      url: media.liveUrl,
+      type: 'demo',
+    },
   ];
 
   return (
@@ -99,13 +111,16 @@ export default async function ProjectDetailPage({ params }: Props) {
         {resources.some(({ url }) => url) && (
           <ul className="mt-3 flex flex-wrap items-center gap-x-5">
             {resources.map(
-              ({ label, url }) =>
+              ({ label, url, type }) =>
                 url && (
                   <li key={label}>
                     <a
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-analytics-event="project_resource_clicked"
+                      data-project-slug={project.slug}
+                      data-resource={type}
                       className={resourceLinkClassName}
                     >
                       {label}
