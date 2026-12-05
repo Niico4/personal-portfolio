@@ -5,19 +5,12 @@ const HERO_INTRO_SCRIPT = `(() => {
   const marker = document.currentScript?.parentElement;
   const hero = marker?.parentElement;
 
-  const isDebug = true;
-
-  const report = (reason) => {
-    if (isDebug) {
-      document.documentElement.dataset.introDebug = reason;
-    }
-  };
-
-  report('Script executed');
-
-  if (!marker || !hero) return report('Missing marker or hero');
-  if (document.readyState !== 'loading') return report('Late execution');
-  if (hero.querySelector('header')) return report('Header already rendered');
+  if (
+    !marker ||
+    !hero ||
+    document.readyState !== 'loading' ||
+    hero.querySelector('header')
+  ) return;
 
   let stop;
 
@@ -38,18 +31,17 @@ const HERO_INTRO_SCRIPT = `(() => {
       new URL(navigation.name).pathname === '/' &&
       location.pathname === '/';
 
-    if (!isEligibleNavigation) {
-      return report('Navigation: ' + (navigation?.type ?? 'missing'));
-    }
+    if (!isEligibleNavigation) return;
 
-    if (location.hash) return report('Hash');
-    if (document.hidden) return report('Document hidden');
-    if (scrollY !== 0) return report('Scroll: ' + scrollY);
-    if (reducedMotion.matches) return report('Reduced motion');
+    const shouldSkip =
+      location.hash ||
+      document.hidden ||
+      scrollY !== 0 ||
+      reducedMotion.matches;
 
-    if (!isPreview && sessionStorage.getItem(STORAGE_KEY)) {
-      return report('Already played');
-    }
+    if (shouldSkip) return;
+
+    if (!isPreview && sessionStorage.getItem(STORAGE_KEY)) return;
 
     const controller = new AbortController();
 
@@ -60,19 +52,11 @@ const HERO_INTRO_SCRIPT = `(() => {
     };
 
     let timeout;
-    const startedAt = performance.now();
 
-    stop = (event) => {
+    stop = () => {
       marker.removeAttribute('data-drawing');
       clearTimeout(timeout);
       controller.abort();
-
-      report(
-        (event?.type ?? 'Cleanup') +
-        ' after ' +
-        Math.round(performance.now() - startedAt) +
-        'ms'
-      );
     };
 
     const interruptionEvents = [
@@ -95,10 +79,9 @@ const HERO_INTRO_SCRIPT = `(() => {
     if (!isPreview) sessionStorage.setItem(STORAGE_KEY, '1');
 
     marker.setAttribute('data-drawing', '');
-    report('Intro started');
-  } catch (error) {
+  } catch {
+    // Fail open: preserve the server-rendered interface.
     stop?.();
-    report('Error: ' + error.message);
   }
 })();`;
 
