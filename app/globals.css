@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+/* temp */
+html[data-intro-debug]::after {
+  content: attr(data-intro-debug);
+  position: fixed;
+  bottom: 24px;
+  left: 16px;
+  z-index: 99999;
+  padding: 8px 12px;
+  background: black;
+  color: white;
+  font: 12px monospace;
+  border: 1px solid white;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
 /* ========= Base UI variants ========= */
 
 @custom-variant data-horizontal {
