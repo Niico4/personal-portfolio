@@ -5,7 +5,7 @@ const HERO_INTRO_SCRIPT = `(() => {
   const marker = document.currentScript?.parentElement;
   const hero = marker?.parentElement;
 
-  const isDebug = true
+  const isDebug = true;
 
   const report = (reason) => {
     if (isDebug) {
@@ -46,10 +46,6 @@ const HERO_INTRO_SCRIPT = `(() => {
     if (document.hidden) return report('Document hidden');
     if (scrollY !== 0) return report('Scroll: ' + scrollY);
     if (reducedMotion.matches) return report('Reduced motion');
-
-    if (!isPreview && navigator.userActivation?.hasBeenActive) {
-      return report('User activation');
-    }
 
     if (!isPreview && sessionStorage.getItem(STORAGE_KEY)) {
       return report('Already played');
