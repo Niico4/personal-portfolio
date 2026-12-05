@@ -15,6 +15,7 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   return [
     { url: getAbsoluteUrl('/') },
     { url: getAbsoluteUrl('/projects') },
+    { url: getAbsoluteUrl('/services') },
 
     ...projects.map(({ slug }) => ({
       url: getAbsoluteUrl(`/projects/${slug}`),

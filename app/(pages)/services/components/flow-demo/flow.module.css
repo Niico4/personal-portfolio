@@ -1,0 +1,211 @@
+/* Canvas */
+
+.canvas {
+  --flow-warning: var(--warning, var(--color-amber-400));
+
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--foreground) 9%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 18px 18px;
+}
+
+.canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklch, var(--primary) 6%, transparent),
+    transparent 70%
+  );
+}
+
+/* View and text transitions */
+
+.swap {
+  grid-area: 1 / 1;
+}
+
+.preview[data-visible="false"],
+.swap[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 3px;
+  pointer-events: none;
+}
+
+.preview[data-visible="true"],
+.swap[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+
+/* Nodes */
+
+.signal {
+  display: grid;
+  place-items: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--fg-muted);
+}
+
+.node:is([data-status="active"], [data-status="complete"]) {
+  border-color: color-mix(in oklch, var(--primary) 65%, var(--border));
+
+  background-color: color-mix(in oklch, var(--primary) 7%, var(--card));
+}
+
+.node:is([data-status="active"], [data-status="complete"])
+  :is(.nodeIcon, .signal) {
+  color: var(--primary);
+}
+
+.node[data-status="active"] {
+  border-color: var(--primary);
+
+  box-shadow: 0 0 24px color-mix(in oklch, var(--primary) 14%, transparent);
+}
+
+.node[data-status="warning"] {
+  border-color: var(--flow-warning);
+  border-style: solid;
+
+  background-color: color-mix(in oklch, var(--flow-warning) 8%, var(--card));
+
+  box-shadow: 0 0 20px color-mix(in oklch, var(--flow-warning) 10%, transparent);
+}
+
+.node[data-status="warning"] :is(.nodeIcon, .signal) {
+  color: var(--flow-warning);
+}
+
+.node[data-status="blocked"] {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.warningText {
+  color: var(--warning, var(--color-amber-400));
+}
+
+/* Connections */
+
+.connection {
+  --connection-color: var(--primary);
+}
+
+.connection[data-tone="warning"] {
+  --connection-color: var(--flow-warning);
+}
+
+.wire {
+  fill: none;
+  stroke: color-mix(in oklch, var(--foreground) 24%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.packet {
+  fill: none;
+  stroke: var(--connection-color);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 18 120;
+  stroke-dashoffset: 18;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.connection:is([data-status="traveling"], [data-status="complete"]) .wire {
+  stroke: color-mix(in oklch, var(--connection-color) 75%, transparent);
+}
+
+.connection[data-status="blocked"] .wire {
+  opacity: 0.2;
+}
+
+/* Motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview,
+  .swap {
+    transition:
+      opacity 220ms ease,
+      translate 220ms var(--ease-out),
+      visibility 0s 220ms;
+  }
+
+  .preview[data-visible="true"],
+  .swap[data-visible="true"] {
+    transition-delay: 0s;
+  }
+
+  .node {
+    transition:
+      border-color 300ms ease,
+      background-color 300ms ease,
+      opacity 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .nodeIcon,
+  .signal {
+    transition: color 200ms ease;
+  }
+
+  .wire {
+    transition:
+      stroke 300ms ease,
+      opacity 300ms ease;
+  }
+
+  .connection[data-status="traveling"] .packet {
+    animation: transmit 900ms linear both;
+  }
+
+  .connection[data-status="traveling"] .wire {
+    animation: flow 700ms linear infinite;
+  }
+
+  .node[data-status="active"] .signal {
+    animation: pulse 850ms ease-in-out infinite;
+  }
+}
+
+/* Keyframes */
+
+@keyframes transmit {
+  0% {
+    stroke-dashoffset: 18;
+    opacity: 0;
+  }
+
+  10%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -7;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+    scale: 1.2;
+  }
+}

@@ -1,0 +1,227 @@
+@media (min-width: 40rem) {
+  .before {
+    clip-path: inset(0 calc(100% - var(--reveal, 50%)) 0 0);
+  }
+}
+
+.divider {
+  left: var(--reveal, 50%);
+}
+
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid var(--neutral-100);
+  transform: translate(-50%, -50%);
+}
+
+/* Range track */
+
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+.range::-moz-range-track {
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+/* Range thumb */
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--background);
+}
+
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--background);
+}
+
+/* Canvas */
+
+.canvas {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--foreground) 8%, transparent) 1px,
+    transparent 1.2px
+  );
+
+  background-size: 18px 18px;
+}
+
+.canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklch, var(--primary) 7%, transparent),
+    transparent 75%
+  );
+}
+
+/* Comparison layers */
+
+.before {
+  clip-path: inset(0 calc(100% - var(--reveal, 50%)) 0 0);
+}
+
+.divider {
+  left: var(--reveal, 50%);
+
+  box-shadow: 0 0 14px color-mix(in oklch, var(--primary) 50%, transparent);
+}
+
+.handle {
+  top: 50%;
+
+  left: clamp(1.5rem, var(--reveal, 50%), calc(100% - 1.5rem));
+
+  translate: -50% -50%;
+}
+
+/* Native comparison control */
+
+.range {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: transparent;
+  touch-action: pan-y;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+  background: transparent;
+}
+
+.range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.range::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.surface:has(.range:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.surface:has(.range:focus-visible) .handle {
+  box-shadow:
+    0 0 0 4px color-mix(in oklch, var(--primary) 20%, transparent),
+    0 0 24px color-mix(in oklch, var(--primary) 30%, transparent);
+}
+
+/* Stable text transitions */
+
+.swap {
+  grid-area: 1 / 1;
+}
+
+.swap[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+
+.swap[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 3px;
+  pointer-events: none;
+}
+
+/* Payment feedback */
+
+.paymentCard[data-paid="true"] {
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--neutral-200));
+
+  background-color: color-mix(in oklch, var(--primary) 4%, var(--neutral-50));
+}
+
+/* Motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .surface:not([data-view="compare"]) .before {
+    transition: clip-path 420ms var(--ease-out);
+  }
+
+  .handle {
+    transition: box-shadow 180ms ease;
+  }
+
+  .swap {
+    transition:
+      opacity 220ms ease,
+      translate 220ms var(--ease-out),
+      visibility 0s 220ms;
+  }
+
+  .swap[data-visible="true"] {
+    transition-delay: 0s;
+  }
+
+  .paymentCard {
+    transition:
+      border-color 400ms ease,
+      background-color 400ms ease;
+  }
+
+  .paymentCard[data-paid="true"] .paymentIcon {
+    animation: confirmation 650ms var(--ease-out) both;
+  }
+}
+
+@keyframes confirmation {
+  0% {
+    scale: 0.85;
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 35%, transparent);
+  }
+
+  40% {
+    scale: 1.12;
+  }
+
+  100% {
+    scale: 1;
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
