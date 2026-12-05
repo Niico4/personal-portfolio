@@ -30,7 +30,7 @@
     "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
     "st0 st0 an4 st1 an7 st2 an10 an10 st3 an13 st4 an16 st5 st5"
     "an1 an2 an3 an5 an6 an8 an9 an9 an11 an12 an14 an15 an17 an18";
-  animation: upNDown 0.5s infinite;
+  animation: upNDown 0.5s 2;
 }
 
 .top0,
@@ -93,22 +93,22 @@
 
 .an1 {
   grid-area: an1;
-  animation: flicker0 0.5s infinite;
+  animation: flicker0 0.5s 2;
 }
 
 .an2 {
   grid-area: an2;
-  animation: flicker1 0.5s infinite;
+  animation: flicker1 0.5s 2;
 }
 
 .an3 {
   grid-area: an3;
-  animation: flicker1 0.5s infinite;
+  animation: flicker1 0.5s 2;
 }
 
 .an4 {
   grid-area: an4;
-  animation: flicker1 0.5s infinite;
+  animation: flicker1 0.5s 2;
 }
 
 .an5 {
@@ -117,42 +117,42 @@
 
 .an6 {
   grid-area: an6;
-  animation: flicker0 0.5s infinite;
+  animation: flicker0 0.5s 2;
 }
 
 .an7 {
   grid-area: an7;
-  animation: flicker0 0.5s infinite;
+  animation: flicker0 0.5s 2;
 }
 
 .an8 {
   grid-area: an8;
-  animation: flicker0 0.5s infinite;
+  animation: flicker0 0.5s 2;
 }
 
 .an9 {
   grid-area: an9;
-  animation: flicker1 0.5s infinite;
+  animation: flicker1 0.5s 2;
 }
 
 .an10 {
   grid-area: an10;
-  animation: flicker1 0.5s infinite;
+  animation: flicker1 0.5s 2;
 }
 
 .an11 {
   grid-area: an11;
-  animation: flicker0 0.5s infinite;
+  animation: flicker0 0.5s 2;
 }
 
 .an12 {
   grid-area: an12;
-  animation: flicker0 0.5s infinite;
+  animation: flicker0 0.5s 2;
 }
 
 .an13 {
   grid-area: an13;
-  animation: flicker0 0.5s infinite;
+  animation: flicker0 0.5s 2;
 }
 
 .an14 {
@@ -161,22 +161,22 @@
 
 .an15 {
   grid-area: an15;
-  animation: flicker1 0.5s infinite;
+  animation: flicker1 0.5s 2;
 }
 
 .an16 {
   grid-area: an16;
-  animation: flicker1 0.5s infinite;
+  animation: flicker1 0.5s 2;
 }
 
 .an17 {
   grid-area: an17;
-  animation: flicker1 0.5s infinite;
+  animation: flicker1 0.5s 2;
 }
 
 .an18 {
   grid-area: an18;
-  animation: flicker0 0.5s infinite;
+  animation: flicker0 0.5s 2;
 }
 
 .eye,
@@ -225,7 +225,7 @@
   width: 20px;
   height: 20px;
   background-color: var(--ghost-pupil-color);
-  animation: eyesMovement 3s infinite;
+  animation: eyesMovement 1s;
 }
 
 .pupil {
@@ -237,6 +237,7 @@
 }
 
 .shadow {
+  opacity: 0.5;
   position: absolute;
   top: 80%;
   width: 140px;
@@ -245,7 +246,7 @@
   background-color: var(--ghost-shadow-color);
   filter: blur(20px);
   transform: rotateX(80deg);
-  animation: shadowMovement 0.5s infinite;
+  animation: shadowMovement 0.5s 2;
 }
 
 @keyframes upNDown {
@@ -309,5 +310,22 @@
   50%,
   100% {
     opacity: 0.2;
+  }
+}
+
+.an1,
+.an6,
+.an7,
+.an8,
+.an11,
+.an12,
+.an13,
+.an18 {
+  background-color: var(--ghost-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost * {
+    animation: none;
   }
 }

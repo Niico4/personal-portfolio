@@ -11,7 +11,7 @@ export const SEO_CONFIG = {
   titleTemplate: '%s — Nicolás Garzón',
 
   defaultDescription:
-    'Desarrollador full stack con +3 años de experiencia, mucho interés por el diseño UI y una debilidad por los detalles que casi nadie nota.',
+    'Desarrollador full-stack con más de 3 años de experiencia creando aplicaciones web. Me gusta trabajar entre el diseño UI y el código.',
 
   locale: 'es_CO',
   language: 'es-CO',
@@ -29,7 +29,7 @@ export const SEO_CONFIG = {
   social: {
     title: 'Nicolás Garzón — Full Stack Developer',
     description:
-      'Entre Figma y código. Construyo aplicaciones web y me detengo a ajustar ese píxel que nadie más parece notar.',
+      'Entre Figma y código. Desarrollo aplicaciones web y soy de los que se detienen a ajustar un píxel, aunque nadie más lo note.',
   },
 
   defaultImage: {

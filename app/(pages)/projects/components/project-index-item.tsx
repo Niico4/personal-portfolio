@@ -67,8 +67,8 @@ export const ProjectIndexItem = ({ project }: ProjectPreviewType) => {
           )}
         >
           <IconArrowRight
-            size={16}
-            className="motion-safe:transition-transform motion-safe:duration-180 motion-safe:ease-out motion-safe:group-hover:translate-x-0.75 motion-safe:group-focus-visible:translate-x-0.75 motion-safe:group-active:translate-x-px"
+            aria-hidden="true"
+            className="size-4 button-icon-right motion-safe:group-active/button:translate-x-px"
           />
         </span>
       </Link>

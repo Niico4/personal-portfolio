@@ -11,6 +11,7 @@ interface Contact {
   email: string;
   githubUrl: string | null;
   linkedinUrl: string | null;
+  bookingUrl?: string | null;
 }
 
 interface Resume {

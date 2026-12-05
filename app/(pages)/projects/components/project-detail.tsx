@@ -1,10 +1,12 @@
-import { IconArrowsMaximize, IconChevronDown } from '@tabler/icons-react';
+import { IconArrowsMaximize } from '@tabler/icons-react';
 import Image from 'next/image';
 
 import { ImageZoom } from '@/(pages)/projects/components/image-zoom';
 import { ProjectGallery } from '@/(pages)/projects/components/project-gallery';
 import { ProjectShowcase } from '@/(pages)/projects/components/project-showcase';
-import { PortableTextContent } from '@/components/common/portable-text-content';
+import { PortableTextContent } from '@/components/shared/portable-text-content';
+import { Toolbox } from '@/components/shared/toolbox';
+import { Collapsible } from '@/components/ui/collapsible';
 import { cn } from '@/lib/utils';
 import type {
   DetailCover as DetailCoverType,
@@ -137,43 +139,37 @@ const ProjectImageGroup = ({
 };
 
 const ProjectTechnologies = ({ title, groups }: ProjectTechnologiesProps) => {
-  const availableGroups = groups
-    .filter((group) => group?.id && group?.name)
-    .map((group) => ({
-      ...group,
-      technologies: group.technologies.filter(
-        (technology) => technology?.id && technology?.name,
-      ),
-    }))
-    .filter(({ technologies }) => technologies.length > 0);
+  const availableGroups = groups.flatMap((group) => {
+    if (!group?.id || !group.name) return [];
+
+    const technologies = group.technologies.flatMap((technology) => {
+      if (!technology?.id || !technology.name) return [];
+
+      return [{ name: technology.name }];
+    });
+
+    if (!technologies.length) return [];
+
+    return [
+      {
+        id: group.id,
+        name: group.name,
+        technologies,
+      },
+    ];
+  });
 
   if (!availableGroups.length) return null;
 
   return (
-    <details className="group/stack border-t border-border">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 text-base text-pretty hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-        {title || DEFAULT_TITLES.detailTechnologies}
-
-        <IconChevronDown
-          size={17}
-          aria-hidden="true"
-          className="shrink-0 group-open/stack:rotate-180 motion-safe:transition-transform motion-safe:duration-160 motion-safe:ease-out"
-        />
-      </summary>
-
-      <dl className="pb-4">
-        {availableGroups.map(({ id, name, technologies }) => (
-          <div
-            key={id}
-            className="my-[0.65rem] grid grid-cols-[minmax(7rem,25%)_minmax(0,1fr)] gap-3 text-[0.9rem] max-[521px]:grid-cols-1 max-[521px]:gap-[0.15rem]"
-          >
-            <dt className="text-muted-foreground">{name}</dt>
-
-            <dd>{technologies.map(({ name }) => name).join(' · ')}</dd>
-          </div>
-        ))}
-      </dl>
-    </details>
+    <Collapsible
+      label={title || DEFAULT_TITLES.detailTechnologies}
+      triggerClassName="min-h-14 w-full justify-between gap-3 text-base text-pretty"
+    >
+      <div className="pb-4">
+        <Toolbox groups={availableGroups} variant="grouped" />
+      </div>
+    </Collapsible>
   );
 };
 

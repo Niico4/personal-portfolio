@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { ProjectSections } from '@/(pages)/projects/components/project-sections';
+import { buttonVariants } from '@/components/ui/button';
 import {
   getProjectDetailBySlug,
   getProjectList,
@@ -29,8 +30,6 @@ const getAdjacentProjects = (projects: ProjectListItem[], slug: string) => {
   };
 };
 
-const resourceLinkClassName =
-  'flex min-h-11 items-center gap-[0.3rem] text-[0.85rem] text-muted-foreground hover:text-primary active:text-primary focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring';
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectDetailBySlug(slug);
@@ -109,11 +108,14 @@ export default async function ProjectDetailPage({ params }: Props) {
         </p>
 
         {resources.some(({ url }) => url) && (
-          <ul className="mt-3 flex flex-wrap items-center gap-x-5">
+          <ul
+            aria-label="Recursos del proyecto"
+            className="mt-5 flex flex-wrap items-center gap-2"
+          >
             {resources.map(
               ({ label, url, type }) =>
                 url && (
-                  <li key={label}>
+                  <li key={type}>
                     <a
                       href={url}
                       target="_blank"
@@ -121,10 +123,22 @@ export default async function ProjectDetailPage({ params }: Props) {
                       data-analytics-event="project_resource_clicked"
                       data-project-slug={project.slug}
                       data-resource={type}
-                      className={resourceLinkClassName}
+                      className={buttonVariants({
+                        variant: type === 'demo' ? 'default' : 'soft',
+                        size: 'sm',
+                        radius: 'full',
+                        className:
+                          type === 'demo'
+                            ? undefined
+                            : 'font-normal text-fg-secondary',
+                      })}
                     >
                       {label}
-                      <IconArrowUpRight aria-hidden="true" size={15} />
+                      <IconArrowUpRight
+                        aria-hidden="true"
+                        stroke={1.5}
+                        className="size-3.5 button-icon-up-right"
+                      />
                     </a>
                   </li>
                 ),
@@ -144,18 +158,19 @@ export default async function ProjectDetailPage({ params }: Props) {
             {previousProject && (
               <Link
                 href={`/projects/${previousProject.slug}`}
-                className="group grid min-w-0 gap-1 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
+                className="group/button grid min-w-0 gap-1 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
               >
                 <small className="text-xs text-muted-foreground">
                   Proyecto anterior
                 </small>
 
-                <span className="flex items-center gap-2 font-display text-[1.45rem] font-semibold tracking-[-0.035em] group-hover:text-primary">
+                <span className="flex items-center gap-2 font-display text-[1.45rem] font-semibold tracking-[-0.035em] group-hover/button:text-primary">
                   <IconArrowLeft
-                    size={20}
                     aria-hidden="true"
-                    className="shrink-0 motion-safe:transition-transform motion-safe:duration-160 motion-safe:group-hover:-translate-x-0.5"
+                    size={20}
+                    className="shrink-0 button-icon-left"
                   />
+
                   <span className="min-w-0 wrap-anywhere">
                     {previousProject.title}
                   </span>
@@ -166,20 +181,21 @@ export default async function ProjectDetailPage({ params }: Props) {
             {nextProject && (
               <Link
                 href={`/projects/${nextProject.slug}`}
-                className="group grid min-w-0 gap-1 text-right focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring min-[541px]:col-start-2"
+                className="group/button grid min-w-0 gap-1 text-right focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring min-[541px]:col-start-2"
               >
                 <small className="text-xs text-muted-foreground">
                   Siguiente proyecto
                 </small>
 
-                <span className="flex items-center justify-end gap-2 font-display text-[1.45rem] font-semibold tracking-[-0.035em] group-hover:text-primary">
+                <span className="flex items-center justify-end gap-2 font-display text-[1.45rem] font-semibold tracking-[-0.035em] group-hover/button:text-primary">
                   <span className="min-w-0 wrap-anywhere">
                     {nextProject.title}
                   </span>
+
                   <IconArrowRight
-                    size={20}
                     aria-hidden="true"
-                    className="shrink-0 motion-safe:transition-transform motion-safe:duration-160 motion-safe:group-hover:translate-x-0.5"
+                    size={20}
+                    className="shrink-0 button-icon-right"
                   />
                 </span>
               </Link>
