@@ -38,16 +38,7 @@ const HERO_INTRO_SCRIPT = `(() => {
       document.hidden ||
       scrollY !== 0 ||
       reducedMotion.matches ||
-      (
-        !isPreview &&
-        (
-          navigator.userActivation?.hasBeenActive ||
-          performance.getEntriesByName(
-            'first-contentful-paint',
-            'paint'
-          ).length > 0
-        )
-      );
+      (!isPreview && navigator.userActivation?.hasBeenActive);
 
     if (shouldSkip) return;
 
