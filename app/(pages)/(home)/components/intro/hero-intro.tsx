@@ -5,8 +5,7 @@ const HERO_INTRO_SCRIPT = `(() => {
   const marker = document.currentScript?.parentElement;
   const hero = marker?.parentElement;
 
-  const isDebug =
-    new URLSearchParams(location.search).get('intro') === 'debug';
+  const isDebug = true
 
   const report = (reason) => {
     if (isDebug) {
