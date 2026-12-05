@@ -1,3 +1,4 @@
+import { IconMovie } from '@tabler/icons-react';
 import Image from 'next/image';
 
 import { urlFor } from '@/sanity/lib/image';
@@ -9,12 +10,14 @@ interface ProjectShowcaseProps {
   title: string;
   media: Pick<ProjectType['media'], 'coverURL' | 'demoVideoURL' | 'gallery'>;
   preload?: 'none' | 'metadata';
+  prioritizePoster?: boolean;
 }
 
 export const ProjectShowcase = ({
-  title,
   media,
   preload = 'metadata',
+  prioritizePoster = false,
+  title,
 }: ProjectShowcaseProps) => {
   const { coverURL, demoVideoURL, gallery } = media;
 
@@ -31,16 +34,34 @@ export const ProjectShowcase = ({
       : undefined;
 
     return (
-      <video
-        src={demoVideoURL}
-        poster={posterURL}
-        aria-label={`Video demostrativo de ${title}`}
-        controls
-        muted
-        playsInline
-        preload={preload}
-        className="block aspect-[auto_16/9] h-auto w-full rounded-xl border border-border bg-black object-contain scheme-dark"
-      />
+      <>
+        {prioritizePoster && posterURL && (
+          <link
+            rel="preload"
+            as="image"
+            href={posterURL}
+            fetchPriority="high"
+          />
+        )}
+
+        <figure className="flex flex-col gap-2">
+          <video
+            src={demoVideoURL}
+            poster={posterURL}
+            aria-label={`Video demostrativo de ${title}`}
+            controls
+            muted
+            playsInline
+            preload={preload}
+            className="block aspect-[auto_16/9] h-auto w-full rounded-xl border border-border bg-black object-contain"
+          />
+
+          <figcaption className="flex items-center justify-between text-xs text-fg-muted">
+            Showcase del proyecto
+            <IconMovie aria-hidden="true" stroke={1.5} className="size-4" />
+          </figcaption>
+        </figure>
+      </>
     );
   }
 

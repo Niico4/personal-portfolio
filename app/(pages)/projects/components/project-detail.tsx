@@ -265,6 +265,7 @@ export const ProjectDetailSection = ({
             media={project.media}
             title={project.title}
             preload="none"
+            prioritizePoster
           />
         </section>
       );

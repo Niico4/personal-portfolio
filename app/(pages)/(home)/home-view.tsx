@@ -21,10 +21,20 @@ export const HomeView = async () => {
     getSkills(),
   ]);
 
+  const featuredProjects = projects.slice(0, 2);
+
   const { email, linkedinUrl, bookingUrl } = profile.contact;
 
   return (
     <>
+      {featuredProjects.some(({ media }) => media.coverURL) && (
+        <link
+          rel="preload"
+          as="image"
+          href="/patterns/project-cover.svg"
+          fetchPriority="high"
+        />
+      )}
       <HeroSection
         aboutMeDescription={profile.aboutMeDescription}
         professionalTitle={profile.professionalTitle}
@@ -59,7 +69,7 @@ export const HomeView = async () => {
         </div>
 
         <div className="grid w-full grid-cols-1 gap-x-5 gap-y-[2.15rem] min-[720px]:grid-cols-2">
-          {projects.slice(0, 2).map((project) => (
+          {featuredProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>

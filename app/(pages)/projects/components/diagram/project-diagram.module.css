@@ -14,7 +14,7 @@
   --pele-font: var(--font-mona-sans), sans-serif;
   --pele-radius: var(--radius);
 
-  /* Zoom controls */
+  /* Zoom configuration */
   --zoom-inset: 0.5rem;
   --zoom-target-size: 2.75rem;
 
@@ -28,6 +28,12 @@
 
 .canvas > svg {
   margin-inline: auto;
+}
+
+/* Pending state */
+
+.canvas:not([aria-hidden="true"]):not(:has(> svg)) {
+  min-height: 12rem;
 }
 
 /* Unavailable state */
@@ -58,4 +64,11 @@
 .canvas > [class~="pele-zoom"] > button {
   min-width: var(--zoom-target-size);
   min-height: var(--zoom-target-size);
+}
+
+/* Accessibility */
+
+.canvas :is(svg, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
 }
