@@ -1,17 +1,23 @@
-import { PortableText, type PortableTextComponents } from '@portabletext/react';
+import {
+  defaultComponents,
+  mergeComponents,
+  PortableText,
+  type PortableTextComponents,
+} from '@portabletext/react';
 import type { PortableTextBlock } from '@portabletext/types';
 import { IconArrowRight, IconArrowUpRight } from '@tabler/icons-react';
 import Link from 'next/link';
 
 import { cn } from '@/lib/utils';
 
-interface PortableTextContentProps {
+interface RichTextContentProps {
   value?: PortableTextBlock[] | null;
   className?: string;
+  components?: PortableTextComponents;
 }
 
 const linkClassName = cn(
-  'group font-medium text-fg-strong',
+  'group/button font-medium text-fg-strong',
   'underline decoration-brand/50 decoration-1 underline-offset-[0.2em]',
   'motion-safe:transition-[color,text-decoration-color] motion-safe:duration-150 motion-safe:ease-out',
   'hover:text-brand hover:decoration-brand',
@@ -19,12 +25,9 @@ const linkClassName = cn(
   'focus-visible:outline-offset-2 focus-visible:outline-ring',
 );
 
-const iconClassName = cn(
-  'ml-0.5 inline-block size-[0.85em] align-middle',
-  'motion-safe:transition-[translate] motion-safe:duration-150 motion-safe:ease-out motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5',
-);
+const iconClassName = 'ml-0.5 inline-block size-[0.85em] align-middle';
 
-const components: PortableTextComponents = {
+const contentComponents: PortableTextComponents = {
   block: {
     normal: ({ children }) => (
       <p className="my-4 leading-relaxed first:mt-0 last:mb-0">{children}</p>
@@ -137,10 +140,15 @@ const components: PortableTextComponents = {
           {isExternal ? (
             <IconArrowUpRight
               aria-hidden="true"
+              stroke={1.5}
               className={cn(iconClassName, 'button-icon-up-right')}
             />
           ) : isInternal ? (
-            <IconArrowRight aria-hidden="true" className={iconClassName} />
+            <IconArrowRight
+              aria-hidden="true"
+              stroke={1.5}
+              className={cn(iconClassName, 'button-icon-right')}
+            />
           ) : null}
         </>
       );
@@ -169,15 +177,25 @@ const components: PortableTextComponents = {
   },
 };
 
-export const PortableTextContent = ({
+const baseComponents = mergeComponents(defaultComponents, contentComponents);
+
+export const RichTextContent = ({
   value,
   className,
-}: PortableTextContentProps) => {
+  components,
+}: RichTextContentProps) => {
   if (!value?.length) return null;
 
   return (
     <div className={className}>
-      <PortableText value={value} components={components} />
+      <PortableText
+        value={value}
+        components={
+          components
+            ? mergeComponents(baseComponents, components)
+            : baseComponents
+        }
+      />
     </div>
   );
 };

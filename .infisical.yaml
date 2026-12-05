@@ -1,4 +1,4 @@
 version: 1
 general: {}
 secrets-management:
-    project-id: 2fc68652-0f0e-4165-a75c-5412437e7c03
+  project-id: 2fc68652-0f0e-4165-a75c-5412437e7c03

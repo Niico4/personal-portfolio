@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { ProjectsView } from '@/components/views/projects';
+import { ProjectsView } from '@/(pages)/projects/projects-view';
 import { createPageMetadata } from '@/utils/seo/create-page-metadata';
 
 export const metadata: Metadata = createPageMetadata({

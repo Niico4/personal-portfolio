@@ -1,243 +1,477 @@
-/** biome-ignore-all lint/a11y/useSemanticElements: components from shadcn*/
 'use client';
 
-import * as React from 'react';
-import useEmblaCarousel, {
-  type UseEmblaCarouselType,
-} from 'embla-carousel-react';
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
+import {
+  type ComponentProps,
+  createContext,
+  type KeyboardEvent,
+  type PointerEvent,
+  type RefObject,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { Button } from '@/components/ui/button';
-import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { cn } from '@/lib/utils';
 
-type CarouselApi = UseEmblaCarouselType[1];
-type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
-type CarouselOptions = UseCarouselParameters[0];
-type CarouselPlugin = UseCarouselParameters[1];
+interface CarouselScrollOptions {
+  instant?: boolean;
+}
 
-type CarouselProps = {
-  opts?: CarouselOptions;
-  plugins?: CarouselPlugin;
-  orientation?: 'horizontal' | 'vertical';
-  setApi?: (api: CarouselApi) => void;
-};
+interface MouseDragState {
+  pointerId: number;
+  startX: number;
+  scrollLeft: number;
+  index: number;
+  step: number;
+}
 
-type CarouselContextProps = {
-  carouselRef: ReturnType<typeof useEmblaCarousel>[0];
-  api: ReturnType<typeof useEmblaCarousel>[1];
-  scrollPrev: () => void;
-  scrollNext: () => void;
+interface CarouselContextValue {
+  viewportRef: RefObject<HTMLDivElement | null>;
+  activeIndex: number;
+  itemCount: number;
   canScrollPrev: boolean;
   canScrollNext: boolean;
-} & CarouselProps;
+  syncIndex: () => void;
+  scrollTo: (index: number, options?: CarouselScrollOptions) => void;
+  scrollPrev: (options?: CarouselScrollOptions) => void;
+  scrollNext: (options?: CarouselScrollOptions) => void;
+  handleKeyDown: (
+    event: KeyboardEvent<HTMLElement>,
+    options?: CarouselScrollOptions,
+  ) => void;
+}
 
-const CarouselContext = React.createContext<CarouselContextProps | null>(null);
+export type CarouselProps = ComponentProps<'section'> & {
+  itemCount: number;
+  'aria-label': string;
+};
 
-function useCarousel() {
-  const context = React.useContext(CarouselContext);
+export type CarouselContentProps = Omit<ComponentProps<'div'>, 'ref'>;
+
+export type CarouselItemProps = ComponentProps<'div'> & {
+  index: number;
+};
+
+export type CarouselControlProps = Omit<
+  ComponentProps<typeof Button>,
+  'children' | 'onClick'
+> & {
+  instant?: boolean;
+};
+
+const CarouselContext = createContext<CarouselContextValue | null>(null);
+
+const clampIndex = (index: number, itemCount: number) =>
+  Math.max(0, Math.min(index, itemCount - 1));
+
+const getScrollStep = (viewport: HTMLDivElement) => {
+  const first = viewport.firstElementChild;
+  const second = first?.nextElementSibling;
+
+  if (!first || !second) {
+    return viewport.clientWidth;
+  }
+
+  return (
+    Math.abs(
+      second.getBoundingClientRect().left -
+        first.getBoundingClientRect().left,
+    ) || viewport.clientWidth
+  );
+};
+
+export const useCarousel = () => {
+  const context = useContext(CarouselContext);
 
   if (!context) {
     throw new Error('useCarousel must be used within a <Carousel />');
   }
 
   return context;
-}
+};
 
-function Carousel({
-  orientation = 'horizontal',
-  opts,
-  setApi,
-  plugins,
+export const Carousel = ({
+  itemCount,
   className,
   children,
+  onKeyDown,
   ...props
-}: React.ComponentProps<'div'> & CarouselProps) {
-  const [carouselRef, api] = useEmblaCarousel(
-    {
-      ...opts,
-      axis: orientation === 'horizontal' ? 'x' : 'y',
-    },
-    plugins,
-  );
-  const [canScrollPrev, setCanScrollPrev] = React.useState(false);
-  const [canScrollNext, setCanScrollNext] = React.useState(false);
+}: CarouselProps) => {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
 
-  const onSelect = React.useCallback((api: CarouselApi) => {
-    if (!api) return;
-    setCanScrollPrev(api.canScrollPrev());
-    setCanScrollNext(api.canScrollNext());
-  }, []);
+  const activeIndex = clampIndex(index, itemCount);
 
-  const scrollPrev = React.useCallback(() => {
-    api?.scrollPrev();
-  }, [api]);
+  const canScrollPrev = activeIndex > 0;
+  const canScrollNext = activeIndex < itemCount - 1;
 
-  const scrollNext = React.useCallback(() => {
-    api?.scrollNext();
-  }, [api]);
+  const syncIndex = useCallback(() => {
+    const viewport = viewportRef.current;
 
-  const handleKeyDown = React.useCallback(
-    (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        scrollPrev();
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        scrollNext();
-      }
-    },
-    [scrollPrev, scrollNext],
-  );
+    if (
+      !viewport?.clientWidth ||
+      viewport.hasAttribute('data-dragging')
+    ) {
+      return;
+    }
 
-  React.useEffect(() => {
-    if (!api || !setApi) return;
-    setApi(api);
-  }, [api, setApi]);
+    const step = getScrollStep(viewport);
 
-  React.useEffect(() => {
-    if (!api) return;
-    onSelect(api);
-    api.on('reInit', onSelect);
-    api.on('select', onSelect);
+    setIndex(
+      clampIndex(Math.round(viewport.scrollLeft / step), itemCount),
+    );
+  }, [itemCount]);
 
-    return () => {
-      api?.off('select', onSelect);
-    };
-  }, [api, onSelect]);
+  useEffect(() => {
+    const viewport = viewportRef.current;
+
+    if (!viewport) return;
+
+    const observer = new ResizeObserver(syncIndex);
+
+    observer.observe(viewport);
+    syncIndex();
+
+    return () => observer.disconnect();
+  }, [syncIndex]);
+
+  const scrollTo = (
+    index: number,
+    { instant = false }: CarouselScrollOptions = {},
+  ) => {
+    const viewport = viewportRef.current;
+
+    if (!viewport?.clientWidth || itemCount === 0) return;
+
+    const targetIndex = clampIndex(index, itemCount);
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    const immediate = instant || reduceMotion;
+
+    viewport.scrollTo({
+      left: targetIndex * getScrollStep(viewport),
+      behavior: immediate ? 'instant' : 'smooth',
+    });
+
+    if (immediate) {
+      setIndex(targetIndex);
+    }
+  };
+
+  const scrollPrev = (options?: CarouselScrollOptions) =>
+    scrollTo(activeIndex - 1, options);
+
+  const scrollNext = (options?: CarouselScrollOptions) =>
+    scrollTo(activeIndex + 1, options);
+
+  const handleKeyDown = (
+    event: KeyboardEvent<HTMLElement>,
+    options?: CarouselScrollOptions,
+  ) => {
+    if (
+      event.defaultPrevented ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    ) {
+      return;
+    }
+
+    if (
+      event.target instanceof Element &&
+      event.target.closest(
+        'input, textarea, select, [contenteditable="true"]',
+      )
+    ) {
+      return;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      scrollPrev(options);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      scrollNext(options);
+    }
+  };
 
   return (
     <CarouselContext.Provider
       value={{
-        carouselRef,
-        api: api,
-        opts,
-        orientation:
-          orientation || (opts?.axis === 'y' ? 'vertical' : 'horizontal'),
-        scrollPrev,
-        scrollNext,
+        viewportRef,
+        activeIndex,
+        itemCount,
         canScrollPrev,
         canScrollNext,
+        syncIndex,
+        scrollTo,
+        scrollPrev,
+        scrollNext,
+        handleKeyDown,
       }}
     >
-      <div
-        onKeyDownCapture={handleKeyDown}
-        className={cn('relative', className)}
-        role="region"
-        aria-roledescription="carousel"
-        data-slot="carousel"
+      <section
         {...props}
+        data-slot="carousel"
+        aria-roledescription="carrusel"
+        className={cn('relative min-w-0', className)}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+
+          if (
+            event.target instanceof Node &&
+            event.currentTarget.contains(event.target)
+          ) {
+            handleKeyDown(event);
+          }
+        }}
       >
         {children}
-      </div>
+      </section>
     </CarouselContext.Provider>
   );
-}
+};
 
-function CarouselContent({ className, ...props }: React.ComponentProps<'div'>) {
-  const { carouselRef, orientation } = useCarousel();
+export const CarouselContent = ({
+  className,
+  onScroll,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
+  onLostPointerCapture,
+  ...props
+}: CarouselContentProps) => {
+  const { viewportRef, syncIndex, scrollTo, itemCount } = useCarousel();
+
+  const drag = useRef<MouseDragState | null>(null);
+
+  const startDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const viewport = event.currentTarget;
+
+    if (
+      event.pointerType !== 'mouse' ||
+      event.button !== 0 ||
+      !event.isPrimary ||
+      viewport.scrollWidth <= viewport.clientWidth
+    ) {
+      return;
+    }
+
+    if (
+      event.target instanceof Element &&
+      event.target.closest(
+        'button, a, input, textarea, select, [contenteditable="true"]',
+      )
+    ) {
+      return;
+    }
+
+    const step = getScrollStep(viewport);
+
+    if (step <= 0) return;
+
+    event.preventDefault();
+
+    drag.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      scrollLeft: viewport.scrollLeft,
+      index: clampIndex(
+        Math.round(viewport.scrollLeft / step),
+        itemCount,
+      ),
+      step,
+    };
+
+    viewport.setPointerCapture(event.pointerId);
+    viewport.dataset.dragging = '';
+
+    viewport.scrollTo({
+      left: viewport.scrollLeft,
+      behavior: 'instant',
+    });
+  };
+
+  const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const current = drag.current;
+
+    if (!current || current.pointerId !== event.pointerId) return;
+
+    const distance = current.startX - event.clientX;
+
+    const min = Math.max(0, (current.index - 1) * current.step);
+
+    const max = Math.min(
+      (itemCount - 1) * current.step,
+      (current.index + 1) * current.step,
+    );
+
+    event.currentTarget.scrollLeft = Math.max(
+      min,
+      Math.min(current.scrollLeft + distance, max),
+    );
+  };
+
+  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const current = drag.current;
+
+    if (!current || current.pointerId !== event.pointerId) return;
+
+    const viewport = event.currentTarget;
+    const distance = viewport.scrollLeft - current.scrollLeft;
+    const threshold = Math.min(current.step * 0.16, 72);
+
+    const shouldNavigate =
+      event.type === 'pointerup' &&
+      Math.abs(distance) >= threshold;
+
+    const target = shouldNavigate
+      ? current.index + Math.sign(distance)
+      : current.index;
+
+    drag.current = null;
+
+    delete viewport.dataset.dragging;
+
+    if (viewport.hasPointerCapture(event.pointerId)) {
+      viewport.releasePointerCapture(event.pointerId);
+    }
+
+    scrollTo(target);
+    syncIndex();
+  };
 
   return (
     <div
-      ref={carouselRef}
-      className="overflow-hidden"
+      {...props}
+      ref={viewportRef}
       data-slot="carousel-content"
-    >
-      <div
-        className={cn(
-          'flex',
-          orientation === 'horizontal' ? '-ml-4' : '-mt-4 flex-col',
-          className,
-        )}
-        {...props}
-      />
-    </div>
-  );
-}
-
-function CarouselItem({ className, ...props }: React.ComponentProps<'div'>) {
-  const { orientation } = useCarousel();
-
-  return (
-    <div
-      role="group"
-      aria-roledescription="slide"
-      data-slot="carousel-item"
       className={cn(
-        'min-w-0 shrink-0 grow-0 basis-full',
-        orientation === 'horizontal' ? 'pl-4' : 'pt-4',
+        'flex min-w-0 snap-x snap-mandatory gap-3',
+        'overflow-x-auto overscroll-x-contain',
+        'scrollbar-none [&::-webkit-scrollbar]:hidden',
+        itemCount > 1 && [
+          'cursor-grab',
+          'data-dragging:cursor-grabbing',
+          'data-dragging:snap-none',
+          'data-dragging:scroll-auto',
+          'data-dragging:select-none',
+        ],
         className,
       )}
-      {...props}
+      onScroll={(event) => {
+        syncIndex();
+        onScroll?.(event);
+      }}
+      onPointerDown={(event) => {
+        onPointerDown?.(event);
+
+        if (!event.defaultPrevented) {
+          startDrag(event);
+        }
+      }}
+      onPointerMove={(event) => {
+        onPointerMove?.(event);
+        moveDrag(event);
+      }}
+      onPointerUp={(event) => {
+        onPointerUp?.(event);
+        endDrag(event);
+      }}
+      onPointerCancel={(event) => {
+        onPointerCancel?.(event);
+        endDrag(event);
+      }}
+      onLostPointerCapture={(event) => {
+        onLostPointerCapture?.(event);
+        endDrag(event);
+      }}
     />
   );
-}
-
-function CarouselPrevious({
-  className,
-  variant = 'outline',
-  size = 'icon-sm',
-  ...props
-}: React.ComponentProps<typeof Button>) {
-  const { orientation, scrollPrev, canScrollPrev } = useCarousel();
-
-  return (
-    <Button
-      data-slot="carousel-previous"
-      variant={variant}
-      size={size}
-      className={cn(
-        'absolute touch-manipulation rounded-full',
-        orientation === 'horizontal'
-          ? 'inset-y-0 -left-12 my-auto'
-          : '-top-12 left-1/2 -translate-x-1/2 rotate-90',
-        className,
-      )}
-      disabled={!canScrollPrev}
-      onClick={scrollPrev}
-      {...props}
-    >
-      <IconChevronLeft />
-      <span className="sr-only">Previous slide</span>
-    </Button>
-  );
-}
-
-function CarouselNext({
-  className,
-  variant = 'outline',
-  size = 'icon-sm',
-  ...props
-}: React.ComponentProps<typeof Button>) {
-  const { orientation, scrollNext, canScrollNext } = useCarousel();
-
-  return (
-    <Button
-      data-slot="carousel-next"
-      variant={variant}
-      size={size}
-      className={cn(
-        'absolute touch-manipulation rounded-full',
-        orientation === 'horizontal'
-          ? 'inset-y-0 -right-12 my-auto'
-          : '-bottom-12 left-1/2 -translate-x-1/2 rotate-90',
-        className,
-      )}
-      disabled={!canScrollNext}
-      onClick={scrollNext}
-      {...props}
-    >
-      <IconChevronRight />
-      <span className="sr-only">Next slide</span>
-    </Button>
-  );
-}
-
-export {
-  type CarouselApi,
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-  useCarousel,
 };
+
+export const CarouselItem = ({
+  index,
+  className,
+  ...props
+}: CarouselItemProps) => {
+  const { activeIndex, itemCount } = useCarousel();
+
+  const isActive = index === activeIndex;
+
+  return (
+    <div
+      {...props}
+      data-slot="carousel-item"
+      role="group"
+      aria-roledescription="diapositiva"
+      aria-label={`${index + 1} de ${itemCount}`}
+      aria-hidden={!isActive}
+      inert={!isActive}
+      className={cn(
+        'min-w-0 shrink-0 grow-0 basis-full',
+        'snap-start snap-always',
+        className,
+      )}
+    />
+  );
+};
+
+const CarouselControl = ({
+  direction,
+  variant = 'outline',
+  size = 'icon',
+  radius = 'lg',
+  disabled,
+  instant = false,
+  ...props
+}: CarouselControlProps & {
+  direction: 'previous' | 'next';
+}) => {
+  const {
+    scrollPrev,
+    scrollNext,
+    canScrollPrev,
+    canScrollNext,
+  } = useCarousel();
+
+  const isPrevious = direction === 'previous';
+
+  const Icon = isPrevious ? IconChevronLeft : IconChevronRight;
+  const scroll = isPrevious ? scrollPrev : scrollNext;
+  const canScroll = isPrevious ? canScrollPrev : canScrollNext;
+
+  return (
+    <Button
+      aria-label={isPrevious ? 'Anterior' : 'Siguiente'}
+      {...props}
+      data-slot={`carousel-${direction}`}
+      type="button"
+      variant={variant}
+      size={size}
+      radius={radius}
+      disabled={disabled || !canScroll}
+      focusableWhenDisabled
+      onClick={() => scroll({ instant })}
+    >
+      <Icon aria-hidden="true" stroke={1.5} />
+    </Button>
+  );
+};
+
+export const CarouselPrevious = (props: CarouselControlProps) => (
+  <CarouselControl {...props} direction="previous" />
+);
+
+export const CarouselNext = (props: CarouselControlProps) => (
+  <CarouselControl {...props} direction="next" />
+);

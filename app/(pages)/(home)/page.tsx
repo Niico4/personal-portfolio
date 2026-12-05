@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { HomeView } from '@/components/views/home';
+import { HomeView } from '@/(pages)/(home)/home-view';
 import { SEO_CONFIG } from '@/config/seo.config';
 import { createPageMetadata } from '@/utils/seo/create-page-metadata';
 

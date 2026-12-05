@@ -2,15 +2,6 @@
   --inspection-time: 2.6s;
 }
 
-.identity {
-  --avatar-size: clamp(2.9rem, 7vw, 4.25rem);
-  --avatar-center: calc(var(--avatar-size) / 2);
-
-  position: relative;
-  width: fit-content;
-  max-width: 100%;
-}
-
 .overlay {
   position: absolute;
   inset: 0;
