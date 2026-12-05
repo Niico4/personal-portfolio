@@ -21,15 +21,6 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-const getAdjacentProjects = (projects: ProjectListItem[], slug: string) => {
-  const index = projects.findIndex((project) => project.slug === slug);
-
-  return {
-    previousProject: index > 0 ? projects[index - 1] : null,
-    nextProject: index >= 0 ? (projects[index + 1] ?? null) : null,
-  };
-};
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectDetailBySlug(slug);
@@ -51,6 +42,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
   });
 }
+
+export async function generateStaticParams() {
+  const projects = await getProjectList();
+
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+const getAdjacentProjects = (projects: ProjectListItem[], slug: string) => {
+  const index = projects.findIndex((project) => project.slug === slug);
+
+  return {
+    previousProject: index > 0 ? projects[index - 1] : null,
+    nextProject: index >= 0 ? (projects[index + 1] ?? null) : null,
+  };
+};
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
