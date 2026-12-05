@@ -1,18 +1,19 @@
-import posthog from 'posthog-js';
+import posthog from 'posthog-js/dist/module.slim';
 
-export function registerAnalyticsClicks() {
+export const registerAnalyticsClicks = () => {
   document.addEventListener(
     'click',
     (event) => {
       if (!(event.target instanceof Element)) return;
 
-      const link = event.target.closest<HTMLAnchorElement>(
-        'a[data-analytics-event]',
+      const element = event.target.closest<HTMLElement>(
+        'a[data-analytics-event], button[data-analytics-event]',
       );
 
-      if (!link) return;
+      if (!element) return;
 
-      const { analyticsEvent, projectSlug, resource, platform } = link.dataset;
+      const { analyticsEvent, projectSlug, resource, platform } =
+        element.dataset;
 
       if (!analyticsEvent) return;
 
@@ -24,4 +25,4 @@ export function registerAnalyticsClicks() {
     },
     true,
   );
-}
+};

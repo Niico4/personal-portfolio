@@ -45,3 +45,5 @@ next-env.d.ts
 .codex
 .agents
 skills-lock.json
+
+/app/lib/cn-tables.ts

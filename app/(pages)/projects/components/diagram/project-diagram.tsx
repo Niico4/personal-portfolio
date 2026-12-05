@@ -12,6 +12,8 @@ interface ProjectDiagramProps {
   label: string;
 }
 
+const DIAGRAM_ROOT_MARGIN = '320px 0px';
+
 export const ProjectDiagram = ({ source, label }: ProjectDiagramProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [failedSource, setFailedSource] = useState<string>();
@@ -91,10 +93,23 @@ export const ProjectDiagram = ({ source, label }: ProjectDiagramProps) => {
       });
     };
 
-    void draw().catch(handleError);
+    const observer = new IntersectionObserver(
+      ([entry], observer) => {
+        if (cancelled || !entry?.isIntersecting) return;
+
+        observer.disconnect();
+        void draw().catch(handleError);
+      },
+      {
+        rootMargin: DIAGRAM_ROOT_MARGIN,
+      },
+    );
+
+    observer.observe(container);
 
     return () => {
       cancelled = true;
+      observer.disconnect();
       diagram?.destroy();
       container.replaceChildren();
     };

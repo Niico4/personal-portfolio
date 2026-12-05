@@ -3,13 +3,13 @@ import { Mona_Sans, Syne } from 'next/font/google';
 export const monaSans = Mona_Sans({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: 'variable',
   variable: '--font-mona-sans',
 });
 
 export const syne = Syne({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '600'],
+  weight: 'variable',
   variable: '--font-syne',
 });

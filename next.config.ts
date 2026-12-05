@@ -1,4 +1,9 @@
+import { withCn } from 'cn/next';
 import type { NextConfig } from 'next';
+
+import { validatePublicEnv } from './app/config/public-env.schema';
+
+validatePublicEnv();
 
 const nextConfig: NextConfig = {
   typedRoutes: true,
@@ -10,21 +15,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  turbopack: {
-    rules: {
-      '*.svg': {
-        loaders: [
-          {
-            loader: '@svgr/webpack',
-            options: {
-              icon: true,
-            },
-          },
-        ],
-        as: '*.js',
-      },
-    },
-  },
 };
 
-export default nextConfig;
+export default withCn(nextConfig, {
+  content: ['{app,sanity}/**/*.{ts,tsx}'],
+  out: 'app/lib/cn-tables.ts',
+});
