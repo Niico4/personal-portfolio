@@ -1,11 +1,25 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
+
+/* ========= Base UI variants ========= */
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
 
 :root {
   color-scheme: dark;
 
-  /* ========= Foundations =========  */
+  /* ========= Foundations ========= */
+
   --neutral-50: oklch(95.3% 0.003 265);
   --neutral-100: oklch(92.1% 0.005 265);
   --neutral-200: oklch(88.8% 0.007 265);
@@ -19,45 +33,52 @@
   --neutral-900: oklch(20.4% 0.014 265);
   --neutral-950: oklch(16% 0.012 265);
 
-  --background: oklch(0.1504 0.0134 270.18);
   --brand-base: oklch(0.6983 0.1513 243.77);
   --brand-secondary: oklch(0.3264 0.0469 290.77);
 
-  /* ========= shadcn/ui =========  */
+  /* ========= Semantic colors ========= */
+
+  --background: oklch(0.1504 0.0134 270.18);
   --foreground: var(--neutral-50);
 
+  /* Surfaces */
   --card: var(--neutral-900);
   --card-foreground: var(--neutral-50);
 
   --popover: var(--neutral-850);
   --popover-foreground: var(--neutral-50);
 
+  /* Actions */
   --primary: var(--brand-base);
   --primary-foreground: var(--neutral-950);
 
   --secondary: var(--brand-secondary);
   --secondary-foreground: var(--neutral-200);
 
-  --muted: var(--neutral-850);
-  --muted-foreground: var(--neutral-400);
-
   --accent: var(--neutral-800);
   --accent-foreground: var(--neutral-50);
 
+  /* Muted */
+  --muted: var(--neutral-850);
+  --muted-foreground: var(--neutral-400);
+
+  /* Feedback */
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: var(--neutral-950);
 
+  /* Borders and focus */
   --border: var(--neutral-800);
   --input: var(--neutral-800);
   --ring: var(--brand-base);
-
-  --radius: 0.625rem;
 }
 
 @theme inline {
-  /* ========= Foundations =========  */
+  /* ========= Typography ========= */
+
   --font-sans: var(--font-mona-sans);
   --font-display: var(--font-syne);
+
+  /* ========= Palette ========= */
 
   --color-neutral-50: var(--neutral-50);
   --color-neutral-100: var(--neutral-100);
@@ -72,6 +93,10 @@
   --color-neutral-900: var(--neutral-900);
   --color-neutral-950: var(--neutral-950);
 
+  --color-brand: var(--brand-base);
+
+  /* ========= Text hierarchy ========= */
+
   --color-fg-strong: var(--neutral-50);
   --color-fg-emphasis: var(--neutral-100);
   --color-fg-default: var(--neutral-200);
@@ -80,12 +105,9 @@
   --color-fg-muted: var(--neutral-600);
   --color-fg-inverse: var(--neutral-800);
 
+  /* ========= Semantic colors ========= */
+
   --color-background: var(--background);
-  --color-border-subtle: var(--neutral-900);
-
-  --color-brand: var(--brand-base);
-
-  /* ========= shadcn/ui Colors =========*/
   --color-foreground: var(--foreground);
 
   --color-card: var(--card);
@@ -100,28 +122,87 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
 
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
 
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
   --color-border: var(--border);
+  --color-border-subtle: var(--neutral-900);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
+
+/* ========= Utilities ========= */
 
 @utility underline-brand {
   @apply decoration-brand decoration-wavy decoration-1 underline-offset-2;
+}
+
+@utility button-icon-up-right {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 150ms var(--ease-out, ease-out);
+
+    :where([class~="group/button"]):focus-visible & {
+      translate: 0.125rem -0.125rem;
+    }
+
+    @media (hover: hover) {
+      :where([class~="group/button"]):hover & {
+        translate: 0.125rem -0.125rem;
+      }
+    }
+  }
+}
+
+@utility button-icon-up {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 200ms var(--ease-out, ease-out);
+
+    :where([class~="group/button"]):focus-visible & {
+      translate: 0 -0.125rem;
+    }
+
+    @media (hover: hover) {
+      :where([class~="group/button"]):hover & {
+        translate: 0 -0.125rem;
+      }
+    }
+  }
+}
+
+@utility button-icon-right {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 150ms var(--ease-out, ease-out);
+
+    :where([class~="group/button"]):focus-visible & {
+      translate: 0.125rem 0;
+    }
+
+    @media (hover: hover) {
+      :where([class~="group/button"]):hover & {
+        translate: 0.125rem 0;
+      }
+    }
+  }
+}
+
+@utility button-icon-left {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 150ms var(--ease-out, ease-out);
+
+    :where([class~="group/button"]):focus-visible & {
+      translate: -0.125rem 0;
+    }
+
+    @media (hover: hover) {
+      :where([class~="group/button"]):hover & {
+        translate: -0.125rem 0;
+      }
+    }
+  }
 }

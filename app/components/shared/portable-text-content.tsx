@@ -1,8 +1,9 @@
-import { cn } from '@/lib/utils';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import type { PortableTextBlock } from '@portabletext/types';
 import { IconArrowRight, IconArrowUpRight } from '@tabler/icons-react';
 import Link from 'next/link';
+
+import { cn } from '@/lib/utils';
 
 interface PortableTextContentProps {
   value?: PortableTextBlock[] | null;
@@ -12,7 +13,7 @@ interface PortableTextContentProps {
 const linkClassName = cn(
   'group font-medium text-fg-strong',
   'underline decoration-brand/50 decoration-1 underline-offset-[0.2em]',
-  'transition-[color,text-decoration-color] duration-200 ease-out',
+  'motion-safe:transition-[color,text-decoration-color] motion-safe:duration-150 motion-safe:ease-out',
   'hover:text-brand hover:decoration-brand',
   'focus-visible:rounded-sm focus-visible:outline-2',
   'focus-visible:outline-offset-2 focus-visible:outline-ring',
@@ -20,10 +21,7 @@ const linkClassName = cn(
 
 const iconClassName = cn(
   'ml-0.5 inline-block size-[0.85em] align-middle',
-  'transition-transform duration-200 ease-out',
-  'motion-safe:group-hover:translate-x-0.5',
-  'motion-reduce:transition-none',
-  'motion-safe:group-hover:-translate-y-0.5',
+  'motion-safe:transition-[translate] motion-safe:duration-150 motion-safe:ease-out motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5',
 );
 
 const components: PortableTextComponents = {
@@ -137,7 +135,10 @@ const components: PortableTextComponents = {
         <>
           {children}
           {isExternal ? (
-            <IconArrowUpRight aria-hidden="true" className={iconClassName} />
+            <IconArrowUpRight
+              aria-hidden="true"
+              className={cn(iconClassName, 'button-icon-up-right')}
+            />
           ) : isInternal ? (
             <IconArrowRight aria-hidden="true" className={iconClassName} />
           ) : null}

@@ -6,7 +6,7 @@ import {
   IconMaximize,
 } from '@tabler/icons-react';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -18,7 +18,6 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
-import { cn } from '@/lib/utils';
 import type { ProjectType } from '@/sanity/lib/types/project.type';
 
 import { ImageViewer, viewerDialogClass } from './image-viewer';
@@ -32,11 +31,25 @@ export const ProjectGallery = ({ title, images }: ProjectGalleryProps) => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
 
+  const previousButton = useRef<HTMLButtonElement>(null);
+  const nextButton = useRef<HTMLButtonElement>(null);
+  const indicators = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!api) return;
 
     const updateCurrent = () => {
-      setCurrent(api.selectedScrollSnap());
+      const index = api.selectedScrollSnap();
+      const disablingButton =
+        index === 0
+          ? previousButton.current
+          : index === images.length - 1
+            ? nextButton.current
+            : null;
+      if (disablingButton && document.activeElement === disablingButton) {
+        indicators.current?.querySelectorAll('button')[index]?.focus();
+      }
+      setCurrent(index);
     };
 
     updateCurrent();
@@ -48,7 +61,7 @@ export const ProjectGallery = ({ title, images }: ProjectGalleryProps) => {
       api.off('select', updateCurrent);
       api.off('reInit', updateCurrent);
     };
-  }, [api]);
+  }, [api, images.length]);
 
   const selectedImage = images[current] ?? images[0];
 
@@ -172,6 +185,7 @@ export const ProjectGallery = ({ title, images }: ProjectGalleryProps) => {
             hasMultipleImages && (
               <div className="flex max-w-full flex-wrap items-center gap-2">
                 <Button
+                  ref={previousButton}
                   variant="outline"
                   size="icon"
                   aria-label="Imagen anterior"
@@ -186,7 +200,10 @@ export const ProjectGallery = ({ title, images }: ProjectGalleryProps) => {
                   role="status"
                   className="flex max-w-full flex-wrap items-center gap-2"
                 >
-                  <div className="flex max-w-full flex-wrap items-center gap-1.5">
+                  <div
+                    ref={indicators}
+                    className="flex max-w-full flex-wrap items-center gap-1.5"
+                  >
                     {images.map((image, index) => (
                       <button
                         key={image.id}
@@ -194,16 +211,15 @@ export const ProjectGallery = ({ title, images }: ProjectGalleryProps) => {
                         aria-label={`Ir a la imagen ${index + 1}`}
                         aria-current={index === current ? 'true' : undefined}
                         onClick={() => api?.scrollTo(index, true)}
-                        className="flex h-6 items-center rounded-full px-0.5 focus-visible:outline-2 focus-visible:outline-ring"
+                        className="group/dot grid size-6 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-ring"
                       >
                         <span
                           aria-hidden="true"
-                          className={cn(
-                            'h-1.5 rounded-full motion-safe:transition-[width,background-color] motion-safe:duration-200',
-                            index === current
-                              ? 'w-4 bg-fg-default'
-                              : 'w-1.5 bg-fg-muted/40',
-                          )}
+                          className="col-start-1 row-start-1 size-1.5 rounded-full bg-fg-muted/40 group-aria-[current=true]/dot:opacity-0 motion-safe:transition-opacity motion-safe:duration-120 motion-safe:ease-out"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="col-start-1 row-start-1 h-1.5 w-4 rounded-full bg-fg-default opacity-0 group-aria-[current=true]/dot:opacity-100 motion-safe:transition-opacity motion-safe:duration-120 motion-safe:ease-out"
                         />
                       </button>
                     ))}
@@ -215,6 +231,7 @@ export const ProjectGallery = ({ title, images }: ProjectGalleryProps) => {
                 </div>
 
                 <Button
+                  ref={nextButton}
                   variant="outline"
                   size="icon"
                   aria-label="Imagen siguiente"

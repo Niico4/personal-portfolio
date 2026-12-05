@@ -59,10 +59,7 @@ export default function RootLayout({
     <html
       lang={SEO_CONFIG.language}
       className={cn(
-        'scrollbar-thin',
-        'scrollbar-thumb-brand',
-        'scrollbar-track-background',
-        'hover:scrollbar-thumb-brand/95',
+        'scrollbar-thin scrollbar-thumb-brand/60 scrollbar-track-background',
         monaSans.variable,
         syne.variable,
       )}

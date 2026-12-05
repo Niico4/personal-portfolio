@@ -1,13 +1,16 @@
 .inspector {
-  --inspection-time: 1.8s;
+  --inspection-time: 2.6s;
 }
+
 .identity {
   --avatar-size: clamp(2.9rem, 7vw, 4.25rem);
   --avatar-center: calc(var(--avatar-size) / 2);
+
   position: relative;
   width: fit-content;
   max-width: 100%;
 }
+
 .overlay {
   position: absolute;
   inset: 0;
@@ -15,119 +18,244 @@
   pointer-events: none;
   visibility: hidden;
 }
+
 .axisX,
 .axisY,
 .selection,
-.offset,
-.confirmation {
+.panel {
   position: absolute;
 }
+
+/* Alignment guides */
+
 .axisX {
   inset: 50% 0 auto;
   border-top: 1px solid currentColor;
-  opacity: 0.45;
+  opacity: 0.4;
+  transform-origin: var(--avatar-center) center;
 }
+
 .axisY {
   inset: 0 auto 0 var(--avatar-center);
   border-left: 1px solid currentColor;
-  opacity: 0.45;
+  opacity: 0.4;
+  transform-origin: center;
 }
+
 .selection {
   inset: calc(50% - var(--avatar-center)) auto auto 0;
   width: var(--avatar-size);
   aspect-ratio: 1;
-  outline: 1px solid color-mix(in oklch, currentColor 70%, transparent);
+  outline: 1px solid currentColor;
   outline-offset: 2px;
   border-radius: 0.2rem;
 }
-.offset,
-.confirmation {
-  inset: calc(50% + var(--avatar-center) + 5px) auto auto 0;
-  padding: 0.18rem 0.35rem;
+
+/* Inspection panel */
+
+.panel {
+  top: calc(100% + 2px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1px 6px;
+  border: 1px solid color-mix(in oklch, currentColor 25%, transparent);
+  border-radius: 0.3rem;
   background: var(--background);
-  font-size: 0.72rem;
-  line-height: 1.3;
+  font-size: 0.68rem;
+  line-height: 1;
   white-space: nowrap;
-}
-.offset {
   font-variant-numeric: tabular-nums;
 }
+
+.pixelGrid {
+  --pixel-size: 5px;
+
+  position: relative;
+  width: 30px;
+  height: 20px;
+  flex-shrink: 0;
+
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, currentColor 20%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, currentColor 20%, transparent) 1px,
+      transparent 1px
+    );
+
+  background-size: var(--pixel-size) var(--pixel-size);
+}
+
+.pixelGrid::before,
+.pixel {
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  width: var(--pixel-size);
+  height: var(--pixel-size);
+}
+
+.pixelGrid::before {
+  content: "";
+  border: 1px solid currentColor;
+  opacity: 0.6;
+}
+
+.pixel {
+  --snap-offset: var(--pixel-size);
+
+  background: currentColor;
+}
+
+.magnification {
+  color: var(--foreground);
+  opacity: 0.5;
+}
+
+.readout {
+  display: grid;
+}
+
+.offset,
+.confirmation {
+  grid-area: 1 / 1;
+}
+
 .confirmation {
   color: var(--foreground);
+  opacity: 0;
 }
+
+/* Inspection lifecycle */
+
 .inspector:has([data-inspection="running"]) .overlay {
   visibility: visible;
-  animation: guides var(--inspection-time) both;
+  animation: reveal var(--inspection-time) both;
 }
+
 .inspector:has([data-inspection="running"]) .offset {
   animation: measure var(--inspection-time) step-end both;
 }
+
 .inspector:has([data-inspection="running"]) .confirmation {
   animation: confirm var(--inspection-time) step-end both;
 }
+
 .trigger[data-inspection="running"] {
-  animation: inspect var(--inspection-time) both;
+  color: var(--primary);
 }
-@keyframes inspect {
-  from,
-  to {
-    color: var(--primary);
-  }
-}
-@keyframes guides {
+
+/* Keyframes */
+
+@keyframes reveal {
   0% {
     opacity: 0;
   }
-  10%,
-  70% {
+
+  7%,
+  88% {
     opacity: 1;
   }
+
   100% {
     opacity: 0;
   }
 }
+
 @keyframes measure {
   0% {
     opacity: 1;
   }
-  41%,
+
+  38%,
   100% {
     opacity: 0;
   }
 }
+
 @keyframes confirm {
   0% {
     opacity: 0;
   }
-  41%,
+
+  38%,
   100% {
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .inspector:has([data-inspection="running"]) .identity img,
-  .inspector:has([data-inspection="running"]) .selection {
-    animation: snap var(--inspection-time) cubic-bezier(0.2, 0.85, 0.25, 1) both;
+
+@keyframes draw-x {
+  0% {
+    transform: scaleX(0);
   }
-  @keyframes snap {
-    0%,
-    28% {
-      transform: translateY(1px);
-    }
-    40%,
-    100% {
-      transform: translateY(0);
-    }
+
+  12%,
+  100% {
+    transform: scaleX(1);
   }
 }
+
+@keyframes draw-y {
+  0% {
+    transform: scaleY(0);
+  }
+
+  12%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes snap {
+  0%,
+  28% {
+    transform: translateY(var(--snap-offset, 1px));
+  }
+
+  38%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .inspector:has([data-inspection="running"]) .axisX {
+    animation: draw-x var(--inspection-time) both;
+  }
+
+  .inspector:has([data-inspection="running"]) .axisY {
+    animation: draw-y var(--inspection-time) both;
+  }
+
+  .inspector:has([data-inspection="running"]) .identity img,
+  .inspector:has([data-inspection="running"]) .selection,
+  .inspector:has([data-inspection="running"]) .pixel {
+    animation: snap var(--inspection-time) cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  }
+}
+
+/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   .inspector:has([data-inspection="running"]) .overlay {
+    visibility: visible;
     animation: none;
   }
+
   .inspector:has([data-inspection="running"]) .offset {
     display: none;
   }
+
   .inspector:has([data-inspection="running"]) .confirmation {
+    opacity: 1;
     animation: none;
   }
 }

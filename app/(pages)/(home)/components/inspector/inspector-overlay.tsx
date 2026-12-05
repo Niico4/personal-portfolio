@@ -1,15 +1,24 @@
 import s from './inspector.module.css';
 
-export function InspectorOverlay() {
+export const InspectorOverlay = () => {
   return (
     <div className={s.overlay} aria-hidden="true">
       <span className={s.axisX} />
       <span className={s.axisY} />
       <span className={s.selection} />
-      <span className={s.offset}>Δy 1 px</span>
-      <span className={s.confirmation} lang="en">
-        Now it looks fine.
-      </span>
+
+      <div className={s.panel}>
+        <span className={s.pixelGrid}>
+          <span className={s.pixel} />
+        </span>
+
+        <span className={s.magnification}>×5</span>
+
+        <span className={s.readout}>
+          <span className={s.offset}>Δy +1px</span>
+          <span className={s.confirmation}>0px · Ahora sí :)</span>
+        </span>
+      </div>
     </div>
   );
-}
+};

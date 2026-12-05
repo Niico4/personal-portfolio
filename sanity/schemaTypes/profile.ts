@@ -97,7 +97,8 @@ export const profileType = defineType({
       title: 'Contact & Social Links',
       type: 'object',
       group: 'contact',
-      description: 'Email and professional profiles shown in the portfolio.',
+      description:
+        'Email, professional profiles and scheduling links shown in the portfolio.',
       fields: [
         defineField({
           name: 'email',
@@ -125,6 +126,18 @@ export const profileType = defineType({
           title: 'LinkedIn URL',
           type: 'url',
           description: 'Public link to your LinkedIn profile.',
+        }),
+
+        defineField({
+          name: 'bookingUrl',
+          title: 'Booking URL',
+          type: 'url',
+          description:
+            'Public scheduling link visitors can use to book a meeting with you. Leave empty to display the email contact option instead.',
+          validation: (Rule) =>
+            Rule.uri({ scheme: ['https'] }).error(
+              'Enter a valid HTTPS booking URL.',
+            ),
         }),
       ],
       validation: (Rule) =>

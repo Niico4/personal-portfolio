@@ -1,11 +1,10 @@
-import { IconArrowLeft, IconArrowUpRight } from '@tabler/icons-react';
+import { IconArrowLeft, IconArrowRight } from '@tabler/icons-react';
 import Link from 'next/link';
 
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 
-import { LoaderGhost } from './components/common/loader-ghost/loader-ghost';
+import { LoaderGhost } from './components/shared/loader-ghost/loader-ghost';
 
 const NotFoundPage = () => {
   return (
@@ -24,12 +23,7 @@ const NotFoundPage = () => {
       </div>
 
       <section className="flex flex-col items-center text-center">
-        <Badge
-          variant="outline"
-          className="rounded-full px-3 font-normal text-fg-muted"
-        >
-          Error 404
-        </Badge>
+        <Badge variant="outline">Error 404</Badge>
 
         <h1 className="mt-4 font-display text-3xl font-medium tracking-tight text-fg-strong sm:text-4xl">
           Esta ruta se perdió.
@@ -43,39 +37,34 @@ const NotFoundPage = () => {
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className={cn(
-              buttonVariants({ variant: 'default' }),
-              'group gap-2.5 rounded-full px-4',
-            )}
+            className={buttonVariants({
+              variant: 'default',
+              radius: 'full',
+            })}
           >
             <IconArrowLeft
               aria-hidden="true"
               stroke={1.5}
-              className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-x-0.5"
+              className="size-4 button-icon-left"
             />
             Volver al inicio
           </Link>
 
           <Link
             href="/projects"
-            className={cn(
-              buttonVariants({ variant: 'outline' }),
-              'group gap-2.5 rounded-full px-4 font-normal',
-            )}
+            className={buttonVariants({
+              variant: 'outline',
+              radius: 'full',
+            })}
           >
             Ver proyectos
-            <IconArrowUpRight
+            <IconArrowRight
               aria-hidden="true"
               stroke={1.5}
-              className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              className="size-4 button-icon-right"
             />
           </Link>
         </div>
-
-        <p lang="en" className="mt-12 text-xs text-fg-muted/70">
-          everything looks fine. except{' '}
-          <span className="underline underline-brand">this route.</span>
-        </p>
       </section>
     </main>
   );

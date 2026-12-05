@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import type { ProjectPreviewType } from '@/(pages)/types/project-preview.type';
+import { cn } from '@/lib/utils';
 
 export const ProjectCard = ({ project }: ProjectPreviewType) => {
   const { title, media, shortDescription, slug } = project;
@@ -13,14 +14,14 @@ export const ProjectCard = ({ project }: ProjectPreviewType) => {
       className="group block min-w-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
     >
       {media.coverURL && (
-        <div className="relative aspect-11/8 overflow-hidden rounded-lg border border-neutral-850 bg-neutral-900 bg-[url('/patterns/project-cover.svg')] group-hover:border-neutral-700 motion-safe:transition-[scale,border-color] motion-safe:duration-220 motion-safe:group-active:scale-[0.985]">
+        <div className="relative aspect-11/8 overflow-hidden rounded-lg border border-neutral-850 bg-neutral-900 bg-[url('/patterns/project-cover.svg')] group-hover:border-neutral-700 motion-safe:transition-[scale,border-color] motion-safe:duration-220 motion-safe:group-active:scale-[0.985] motion-safe:group-active:duration-100">
           <div className="absolute inset-[16%_0_0_10%] overflow-hidden rounded-tl-lg">
             <Image
               src={media.coverURL}
               alt=""
               fill
               sizes="(min-width: 720px) 330px, 90vw"
-              className="origin-top-left object-cover object-top-left [image-rendering:auto] motion-safe:transition-transform motion-safe:duration-220 motion-safe:ease-out motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-visible:scale-[1.035]"
+              className="origin-top-left object-cover object-top-left [image-rendering:auto] motion-safe:transition-[scale] motion-safe:duration-320 motion-safe:ease-out motion-safe:group-hover:scale-[1.045] motion-safe:group-focus-visible:scale-[1.045]"
             />
           </div>
         </div>
@@ -34,7 +35,13 @@ export const ProjectCard = ({ project }: ProjectPreviewType) => {
         <IconArrowUpRight
           size={18}
           aria-hidden="true"
-          className="mt-1 shrink-0 text-muted-foreground group-hover:text-primary group-focus-visible:text-primary motion-safe:transition-[translate,color] motion-safe:duration-180 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+          className={cn(
+            'mt-1 shrink-0 text-muted-foreground',
+            'group-hover:text-primary group-focus-visible:text-primary',
+            'motion-safe:transition-[translate,color] motion-safe:duration-180 motion-safe:ease-out',
+            'motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1',
+            'motion-safe:group-focus-visible:translate-x-1 motion-safe:group-focus-visible:-translate-y-1',
+          )}
         />
       </div>
 
