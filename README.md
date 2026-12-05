@@ -10,4 +10,4 @@ This repository is home to my personal portfolio — a collection of my work, id
 
 ---
 
-*Everything looks fine. Except that one pixel.*
+_Everything looks fine. Except that one pixel._

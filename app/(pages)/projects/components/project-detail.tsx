@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { ImageZoom } from '@/(pages)/projects/components/image-zoom';
 import { ProjectGallery } from '@/(pages)/projects/components/project-gallery';
 import { ProjectShowcase } from '@/(pages)/projects/components/project-showcase';
-import { PortableTextContent } from '@/components/shared/portable-text-content';
+import { RichTextContent } from '@/components/shared/rich-text-content';
 import { Toolbox } from '@/components/shared/toolbox';
 import { Collapsible } from '@/components/ui/collapsible';
 import { cn } from '@/lib/utils';
@@ -202,7 +202,7 @@ export const ProjectDetailSection = ({
             {title || DEFAULT_TITLES.detailOverview}
           </h2>
 
-          <PortableTextContent
+          <RichTextContent
             className={proseClassName}
             value={project.description}
           />
@@ -216,10 +216,7 @@ export const ProjectDetailSection = ({
         <section className={sectionClassName}>
           {title && <h2 className={sectionTitleClassName}>{title}</h2>}
 
-          <PortableTextContent
-            className={proseClassName}
-            value={section.body}
-          />
+          <RichTextContent className={proseClassName} value={section.body} />
         </section>
       );
 

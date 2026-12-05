@@ -1,6 +1,6 @@
-import { groq } from 'next-sanity';
+import { defineQuery } from 'next-sanity';
 
-export const WORK_EXPERIENCE_LIST_QUERY = groq`
+export const WORK_EXPERIENCE_LIST_QUERY = defineQuery(`
   *[
     _type == "workExperience"
   ] | order(startDate desc, endDate desc) {
@@ -16,4 +16,4 @@ export const WORK_EXPERIENCE_LIST_QUERY = groq`
 
     "features": features[]
   }
-`;
+`);

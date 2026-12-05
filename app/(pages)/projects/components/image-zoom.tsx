@@ -3,7 +3,6 @@
 import type { ReactNode } from 'react';
 
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
-import { cn } from '@/lib/utils';
 import type { ProjectImageSource } from '@/sanity/lib/types/project.type';
 
 import { ImageViewer, viewerDialogClass } from './image-viewer';
@@ -16,13 +15,7 @@ interface ImageZoomProps {
   caption?: string | null;
 }
 
-export const ImageZoom = ({
-  image,
-  alt,
-  label,
-  caption,
-  children,
-}: ImageZoomProps) => (
+export const ImageZoom = ({ image, alt, label, children }: ImageZoomProps) => (
   <Dialog>
     <DialogTrigger
       aria-label={`Ampliar imagen: ${label}`}
@@ -30,12 +23,13 @@ export const ImageZoom = ({
     >
       {children}
     </DialogTrigger>
+
     <DialogContent
+      className={viewerDialogClass}
+      overlayClassName="bg-black/80 sm:bg-black/10"
       showCloseButton={false}
-      overlayClassName="..."
-      className={cn(viewerDialogClass, 'pointer-events-none')}
     >
-      <ImageViewer image={image} alt={alt} label={caption || label} />
+      <ImageViewer image={image} alt={alt} label={label} />
     </DialogContent>
   </Dialog>
 );

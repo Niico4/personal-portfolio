@@ -1,4 +1,5 @@
 .canvas {
+  /* Theme */
   --pele-bg: var(--card);
   --pele-fg: var(--card-foreground);
   --pele-fg-on-light: var(--primary-foreground);
@@ -13,9 +14,13 @@
   --pele-font: var(--font-mona-sans), sans-serif;
   --pele-radius: var(--radius);
 
+  /* Zoom controls */
+  --zoom-inset: 0.5rem;
+  --zoom-target-size: 2.75rem;
+
   --pele-zoom-top: auto;
-  --pele-zoom-right: 0.5rem;
-  --pele-zoom-bottom: 0.5rem;
+  --pele-zoom-right: var(--zoom-inset);
+  --pele-zoom-bottom: var(--zoom-inset);
 
   position: relative;
   min-width: 0;
@@ -24,6 +29,8 @@
 .canvas > svg {
   margin-inline: auto;
 }
+
+/* Unavailable state */
 
 .canvas[aria-hidden="true"] {
   height: 0;
@@ -37,8 +44,10 @@
   display: none;
 }
 
+/* Zoom controls */
+
 .canvas:not([aria-hidden="true"]):has(> [class~="pele-zoom"]:not([hidden])) {
-  padding-bottom: 3.75rem;
+  padding-bottom: calc(var(--zoom-target-size) + var(--zoom-inset) * 2);
 }
 
 .canvas > [class~="pele-zoom"] {
@@ -47,11 +56,6 @@
 }
 
 .canvas > [class~="pele-zoom"] > button {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-}
-
-.canvas :is(svg, button):focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: -2px;
+  min-width: var(--zoom-target-size);
+  min-height: var(--zoom-target-size);
 }

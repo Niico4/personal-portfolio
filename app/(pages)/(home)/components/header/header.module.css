@@ -1,0 +1,13 @@
+.identity {
+  --avatar-size: clamp(2.9rem, 7vw, 4.25rem);
+  --avatar-center: calc(var(--avatar-size) / 2);
+  --column-gap: clamp(0.7rem, 2vw, 1.2rem);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  gap: var(--column-gap);
+}

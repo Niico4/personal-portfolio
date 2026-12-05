@@ -6,12 +6,12 @@ import { getProjectList } from '@/sanity/lib/fetchers/project.fetcher';
 import { getSkills } from '@/sanity/lib/fetchers/skills.fetcher';
 import { getWorkExperience } from '@/sanity/lib/fetchers/work-experience.fetcher';
 
-import { ProjectCard } from '../../(pages)/(home)/components/project-card';
-import { Toolbox } from '../shared/toolbox';
-import { buttonVariants } from '../ui/button';
-import { ContactSection } from './sections/home/contact-section';
-import { ExperienceSection } from './sections/home/experience-section';
-import { HeroSection } from './sections/home/hero-section';
+import { Toolbox } from '../../components/shared/toolbox';
+import { buttonVariants } from '../../components/ui/button';
+import { ProjectCard } from './components/project-card';
+import { ContactSection } from './sections/contact-section';
+import { ExperienceSection } from './sections/experience-section';
+import { HeroSection } from './sections/hero-section';
 
 export const HomeView = async () => {
   const [profile, projects, jobs, groups] = await Promise.all([
@@ -31,11 +31,11 @@ export const HomeView = async () => {
         contact={profile.contact}
       />
 
-      <section className="border-t border-border" aria-labelledby="work">
-        <div className="flex flex-wrap items-center justify-between gap-3 py-[0.85rem] max-[360px]:grid max-[360px]:grid-cols-[minmax(0,1fr)_auto]">
+      <section aria-labelledby="work" className="border-t border-border">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-[0.85rem]">
           <h2
             id="work"
-            className="font-display text-[1.55rem] font-semibold tracking-[-0.04em] max-[481px]:text-[1.22rem] max-[360px]:text-[1.15rem] max-[360px]:leading-[1.2] max-[360px]:text-balance"
+            className="font-display text-[clamp(1.22rem,3vw,1.55rem)] leading-tight font-semibold tracking-[-0.04em] text-balance"
           >
             Selección de proyectos
           </h2>
@@ -46,7 +46,7 @@ export const HomeView = async () => {
               variant: 'ghost',
               size: 'sm',
               radius: 'full',
-              className: 'font-normal text-fg-secondary',
+              className: '-mr-2 font-normal text-fg-secondary max-sm:px-2',
             })}
           >
             Ver archivo

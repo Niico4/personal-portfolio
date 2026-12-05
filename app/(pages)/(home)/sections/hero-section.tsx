@@ -1,10 +1,13 @@
+import type { PortableTextComponents } from '@portabletext/react';
 import { IconArrowUpRight } from '@tabler/icons-react';
-import { PortableText } from 'next-sanity';
 
-import { Header } from '@/(pages)/(home)/components/header';
+import { Header } from '@/(pages)/(home)/components/header/header';
 import inspector from '@/(pages)/(home)/components/inspector/inspector.module.css';
 import { InspectorTrigger } from '@/(pages)/(home)/components/inspector/inspector-trigger';
+import { HeroIntro } from '@/(pages)/(home)/components/intro/hero-intro';
+import intro from '@/(pages)/(home)/components/intro/hero-intro.module.css';
 import { CopyButton } from '@/components/shared/copy-button';
+import { RichTextContent } from '@/components/shared/rich-text-content';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { ProfileType } from '@/sanity/lib/types/profile.type';
@@ -18,7 +21,24 @@ const socialLinkClassName = buttonVariants({
   variant: 'ghost',
   size: 'sm',
   radius: 'full',
+  className: 'max-sm:px-2',
 });
+
+const heroTextComponents = {
+  block: {
+    normal: ({ children }) => (
+      <p className="first:text-[clamp(1.12rem,2.4vw,1.38rem)] first:leading-[1.45] first:tracking-[-0.02em] [&+p]:mt-[0.9rem] [&+p]:text-neutral-300">
+        {children}
+      </p>
+    ),
+  },
+
+  marks: {
+    underline: ({ children }) => (
+      <InspectorTrigger>{children}</InspectorTrigger>
+    ),
+  },
+} satisfies PortableTextComponents;
 
 export const HeroSection = ({
   professionalTitle,
@@ -46,33 +66,24 @@ export const HeroSection = ({
       className={cn(
         'pt-[clamp(2.4rem,6vw,4.5rem)] pb-[clamp(2.75rem,6vw,4rem)]',
         inspector.inspector,
+        intro.hero,
       )}
     >
+      <HeroIntro />
       <Header professionalTitle={professionalTitle} />
 
-      <div className="mt-[clamp(1.65rem,4vw,2.4rem)] mb-5 max-w-[56ch] text-base leading-[1.65] text-pretty text-neutral-200">
-        <PortableText
-          value={aboutMeDescription ?? []}
-          components={{
-            block: {
-              normal: ({ children }) => (
-                <p className="first:text-[clamp(1.12rem,2.4vw,1.38rem)] first:leading-[1.45] first:tracking-[-0.02em] [&+p]:mt-[0.9rem] [&+p]:text-neutral-300">
-                  {children}
-                </p>
-              ),
-            },
-            marks: {
-              underline: ({ children }) => (
-                <InspectorTrigger>{children}</InspectorTrigger>
-              ),
-            },
-          }}
-        />
-      </div>
+      <RichTextContent
+        value={aboutMeDescription}
+        components={heroTextComponents}
+        className={cn(
+          'mb-5 max-w-[56ch] text-base leading-[1.65] text-pretty text-neutral-200',
+          intro.description,
+        )}
+      />
 
       <ul
         aria-label="Contacto y recursos"
-        className="flex flex-wrap items-center gap-2"
+        className="flex flex-wrap items-center gap-1 sm:gap-2"
       >
         {email && (
           <li>
@@ -84,7 +95,7 @@ export const HeroSection = ({
               radius="full"
               data-analytics-event="contact_clicked"
               errorMessage={`No se pudo copiar. ${email}`}
-              className="data-copied:text-green-500"
+              className="data-copied:text-green-500 max-sm:px-2"
             />
           </li>
         )}

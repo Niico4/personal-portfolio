@@ -1,4 +1,4 @@
-import { groq } from 'next-sanity';
+import { defineQuery } from 'next-sanity';
 
 const PROJECT_SUMMARY_FIELDS = `
   "id": _id,
@@ -33,7 +33,7 @@ const VALID_IMAGE_FILTER = `
   height > 0
 `;
 
-export const PROJECT_LIST_QUERY = groq`
+export const PROJECT_LIST_QUERY = defineQuery(`
   *[
     _type == "project" &&
     defined(slug.current) &&
@@ -46,9 +46,9 @@ export const PROJECT_LIST_QUERY = groq`
       ${PROJECT_COVER_FIELDS}
     }
   }
-`;
+`);
 
-export const PROJECT_DETAIL_QUERY = groq`
+export const PROJECT_DETAIL_QUERY = defineQuery(`
   *[
     _type == "project" &&
     slug.current == $slug &&
@@ -125,4 +125,4 @@ export const PROJECT_DETAIL_QUERY = groq`
       }
     }, [])
   }
-`;
+`);

@@ -1,0 +1,270 @@
+.description {
+  --paragraph-gap: clamp(1.65rem, 4vw, 2.4rem);
+
+  margin-top: var(--paragraph-gap);
+}
+
+.gapMeasure {
+  display: none;
+}
+
+/* Intro sequence */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero:has(> [data-hero-intro][data-drawing]) {
+    --guide-ink: color-mix(in oklch, var(--primary) 82%, transparent);
+    --draw-ease: cubic-bezier(0.22, 0.72, 0.24, 1);
+    --reveal-ease: cubic-bezier(0.32, 0, 0.24, 1);
+
+    & :is(.typeBlock, .description) {
+      position: relative;
+    }
+
+    /* Shared annotations */
+
+    & :is(.identity, .typeBlock, .description)::before,
+    & :is(.identity, .typeBlock, .description)::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      color: var(--guide-ink);
+
+      animation:
+        trace 420ms var(--draw-ease) var(--guide-start, 0ms) both,
+        erase 260ms ease-out var(--guide-end, 1300ms) forwards;
+    }
+
+    /* Portrait selection */
+
+    & .identity::before {
+      --handle: linear-gradient(currentColor, currentColor);
+
+      top: calc(50% - var(--avatar-center));
+      left: 0;
+      width: var(--avatar-size);
+      height: var(--avatar-size);
+
+      outline: 1px solid currentColor;
+      outline-offset: 2px;
+
+      background:
+        var(--handle) left top / 3px 3px,
+        var(--handle) right top / 3px 3px,
+        var(--handle) left bottom / 3px 3px,
+        var(--handle) right bottom / 3px 3px;
+
+      background-repeat: no-repeat;
+
+      animation:
+        draw-frame 420ms var(--draw-ease) both,
+        dissolve-plate 540ms ease-out 310ms both,
+        erase 260ms ease-out 1120ms forwards;
+    }
+
+    /* Column measurement */
+
+    & .identity::after {
+      --guide-start: 140ms;
+      --guide-end: 1200ms;
+
+      top: 50%;
+      left: var(--avatar-size);
+      width: var(--column-gap);
+      height: 7px;
+
+      border-inline: 1px solid;
+      background:
+        linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+    }
+
+    & .gapMeasure {
+      display: block;
+      position: absolute;
+      bottom: calc(50% + 2px);
+      left: calc(var(--avatar-size) + var(--column-gap) / 2);
+
+      translate: -50% 0;
+      pointer-events: none;
+
+      font: 9px / 1 var(--font-mono, monospace);
+      color: var(--guide-ink);
+
+      animation:
+        fade-in 180ms ease-out 350ms both,
+        erase 240ms ease-out 1190ms forwards;
+    }
+
+    /* Typography bounds */
+
+    & .typeBlock::before,
+    & .typeBlock::after {
+      --guide-start: 190ms;
+      --guide-end: 1240ms;
+
+      inset: -3px 0 auto;
+      height: 42%;
+
+      border-top: 1px solid;
+      border-inline-start: 1px solid;
+
+      background: color-mix(in oklch, var(--primary) 7%, transparent);
+    }
+
+    & .typeBlock::after {
+      --guide-start: 270ms;
+
+      inset: auto 0 -3px;
+      rotate: 180deg;
+    }
+
+    /* Description alignment */
+
+    & .description::before {
+      --guide-start: 340ms;
+      --guide-end: 1360ms;
+
+      bottom: 100%;
+      left: 0;
+      width: 7px;
+      height: var(--paragraph-gap);
+
+      border-block: 1px solid;
+      background:
+        linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+
+      animation-name: trace-down, erase;
+    }
+
+    & .description::after {
+      --guide-start: 120ms;
+      --guide-end: 1420ms;
+
+      inset: -4px 0;
+      border-inline-start: 1px solid;
+
+      background:
+        linear-gradient(currentColor, currentColor) left top / 30% 1px,
+        linear-gradient(currentColor, currentColor) left top / 1px 9px,
+        linear-gradient(currentColor, currentColor) right bottom / 18px 1px,
+        linear-gradient(currentColor, currentColor) right bottom / 1px 9px;
+
+      background-repeat: no-repeat;
+    }
+
+    /* Content reveal */
+
+    & .identity > img {
+      animation: fade-in 540ms var(--draw-ease) 310ms both;
+    }
+
+    & :is(.typeBlock, .description) > * {
+      mask-image: linear-gradient(to right, black 44%, transparent 56%);
+
+      mask-size: 240% 100%;
+      mask-repeat: no-repeat;
+
+      animation: typeset 560ms var(--reveal-ease) 430ms both;
+    }
+
+    & .typeBlock > p {
+      animation-delay: 610ms;
+    }
+
+    & .description > * {
+      animation-delay: 710ms;
+    }
+
+    /* Final transition */
+
+    & > ul {
+      animation: settle 340ms ease-out 1280ms both;
+    }
+
+    & ~ section {
+      animation: settle 360ms ease-out 1420ms both;
+    }
+  }
+
+  /* Keyframes */
+
+  @keyframes draw-frame {
+    from {
+      clip-path: inset(-4px -4px 42% -4px);
+    }
+
+    to {
+      clip-path: inset(-4px);
+    }
+  }
+
+  @keyframes dissolve-plate {
+    from {
+      background-color: color-mix(
+        in oklch,
+        var(--primary) 16%,
+        var(--background)
+      );
+    }
+
+    to {
+      background-color: transparent;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes typeset {
+    from {
+      mask-position: 100% 0;
+    }
+
+    to {
+      mask-position: 0 0;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0.16;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes trace {
+    from {
+      clip-path: inset(-4px 100% -4px -4px);
+    }
+
+    to {
+      clip-path: inset(-4px);
+    }
+  }
+
+  @keyframes trace-down {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes erase {
+    to {
+      opacity: 0;
+    }
+  }
+}

@@ -67,10 +67,21 @@ export const ProjectDiagram = ({ source, label }: ProjectDiagramProps) => {
         onRender: () => {
           if (cancelled) return;
 
-          const svg = container.querySelector('svg.pele');
+          const svg = container.querySelector<SVGSVGElement>('svg.pele');
 
-          if (svg && !svg.hasAttribute('aria-labelledby')) {
-            svg.setAttribute('aria-label', label);
+          if (svg) {
+            const title = svg.querySelector(':scope > title');
+
+            if (title) {
+              const accessibleName = title.textContent?.trim() || label;
+
+              svg.setAttribute('aria-label', accessibleName);
+              svg.removeAttribute('aria-labelledby');
+
+              title.remove();
+            } else if (!svg.hasAttribute('aria-labelledby')) {
+              svg.setAttribute('aria-label', label);
+            }
           }
 
           setFailedSource(undefined);

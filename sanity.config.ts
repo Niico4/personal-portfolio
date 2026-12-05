@@ -5,10 +5,10 @@ import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 
 import { PublicEnvConfig } from '@/config/public-env.config';
+import { StudioIcon } from '@/studio/studio-icon';
 
 import { schema } from './sanity/schemaTypes';
 import { structure } from './sanity/studio-content-structure';
-import { StudioIcon } from '@/studio/studio-icon';
 import { studioTheme } from './sanity/theme';
 
 const singletonTypes = new Set(['profile']);
