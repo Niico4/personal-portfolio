@@ -37,8 +37,7 @@ const HERO_INTRO_SCRIPT = `(() => {
       location.hash ||
       document.hidden ||
       scrollY !== 0 ||
-      reducedMotion.matches ||
-      (!isPreview && navigator.userActivation?.hasBeenActive);
+      reducedMotion.matches;
 
     if (shouldSkip) return;
 
