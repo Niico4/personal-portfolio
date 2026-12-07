@@ -1,5 +1,9 @@
-import Link, { useLinkStatus } from 'next/link';
+'use client';
 
+import { useLinkStatus } from 'next/link';
+import { useTranslations } from 'next-intl';
+
+import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 import type { NavItem } from './navbar.config';
@@ -9,13 +13,15 @@ interface NavbarItemProps {
   ariaCurrent?: 'page' | 'location';
 }
 
-const NavbarItemLabel = ({ label }: { label: NavItem['label'] }) => {
+const NavbarItemLabel = ({ label }: { label: string }) => {
   const { pending } = useLinkStatus();
 
   return <span aria-busy={pending}>{label}</span>;
 };
 
 export const NavbarItem = ({ item, ariaCurrent }: NavbarItemProps) => {
+  const t = useTranslations('Nav');
+
   return (
     <Link
       href={item.href}
@@ -32,7 +38,7 @@ export const NavbarItem = ({ item, ariaCurrent }: NavbarItemProps) => {
           : 'after:scale-x-0 hover:after:scale-x-50 focus-visible:after:scale-x-50 active:after:scale-x-50 has-aria-busy:text-foreground has-aria-busy:after:scale-x-50 motion-safe:after:duration-100',
       )}
     >
-      <NavbarItemLabel label={item.label} />
+      <NavbarItemLabel label={t(item.key)} />
     </Link>
   );
 };

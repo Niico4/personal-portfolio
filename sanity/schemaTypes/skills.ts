@@ -14,6 +14,7 @@ export const skillsType = defineType({
       type: 'array',
       description:
         'Organize the technologies and tools displayed on the portfolio homepage.',
+
       of: [
         defineArrayMember({
           name: 'skillGroup',
@@ -23,10 +24,19 @@ export const skillsType = defineType({
           fields: [
             defineField({
               name: 'name',
-              title: 'Name',
+              title: 'Group Name (Spanish)',
               type: 'string',
-              description: 'Examples: Frontend, Backend & Data or Tools.',
+              description:
+                'Examples: Frontend, Backend y datos or Herramientas.',
               validation: (Rule) => Rule.required(),
+            }),
+
+            defineField({
+              name: 'nameEn',
+              title: 'Group Name (English)',
+              type: 'string',
+              description:
+                'Optional English translation. Falls back to the Spanish group name when empty.',
             }),
 
             defineField({

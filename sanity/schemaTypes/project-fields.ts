@@ -74,37 +74,66 @@ const SINGLETON_SECTIONS = new Set([
   'detailTechnologies',
 ]);
 
-const headingField = (description: string) =>
+const headingFields = (description: string) => [
   defineField({
     name: 'title',
-    title: 'Heading',
+    title: 'Heading (Spanish)',
     type: 'string',
     description,
     validation: (Rule) => Rule.max(80),
-  });
+  }),
+
+  defineField({
+    name: 'titleEn',
+    title: 'Heading (English)',
+    type: 'string',
+    description:
+      'Optional English translation. Falls back to the Spanish heading when empty.',
+    validation: (Rule) => Rule.max(80),
+  }),
+];
 
 export const createProjectImageMember = () =>
   defineArrayMember({
     type: 'image',
+
     options: {
       hotspot: true,
     },
+
     fields: [
       defineField({
         name: 'alt',
-        title: 'Alternative Text',
+        title: 'Alternative Text (Spanish)',
         type: 'string',
         description: 'Describe what the screenshot or design shows.',
         validation: (Rule) => Rule.required(),
       }),
 
       defineField({
+        name: 'altEn',
+        title: 'Alternative Text (English)',
+        type: 'string',
+        description:
+          'Optional English alternative text. Falls back to the Spanish text when empty.',
+      }),
+
+      defineField({
         name: 'caption',
-        title: 'Caption',
+        title: 'Caption (Spanish)',
         type: 'string',
         description: 'Optional context about the screen or feature.',
       }),
+
+      defineField({
+        name: 'captionEn',
+        title: 'Caption (English)',
+        type: 'string',
+        description:
+          'Optional English caption. Falls back to the Spanish caption when empty.',
+      }),
     ],
+
     validation: (Rule) => Rule.required().assetRequired(),
   });
 
@@ -123,10 +152,15 @@ export const projectDetailSections = defineField({
       type: 'object',
       description: 'Places the Project Description in the reading order.',
 
-      fields: [headingField('Optional. Defaults to “Sobre el proyecto”.')],
+      fields: headingFields(
+        'Optional. Uses the localized overview heading when empty.',
+      ),
 
       preview: {
-        select: { title: 'title' },
+        select: {
+          title: 'title',
+        },
+
         prepare: ({ title }) => ({
           title: title || 'Overview',
           subtitle: 'Project Description',
@@ -140,18 +174,29 @@ export const projectDetailSections = defineField({
       type: 'object',
 
       fields: [
-        headingField('Optional. The text can appear without a heading.'),
+        ...headingFields('Optional. The text can appear without a heading.'),
 
         defineField({
           name: 'body',
-          title: 'Body',
+          title: 'Body (Spanish)',
           type: 'richText',
           validation: (Rule) => Rule.required().min(1),
+        }),
+
+        defineField({
+          name: 'bodyEn',
+          title: 'Body (English)',
+          type: 'richText',
+          description:
+            'Optional English translation. Falls back to the Spanish body when empty.',
         }),
       ],
 
       preview: {
-        select: { title: 'title' },
+        select: {
+          title: 'title',
+        },
+
         prepare: ({ title }) => ({
           title: title || 'Text',
           subtitle: 'Rich text',
@@ -164,12 +209,15 @@ export const projectDetailSections = defineField({
       title: 'Project Cover',
       type: 'object',
 
-      fields: [
-        headingField('Optional. The cover can appear without a heading.'),
-      ],
+      fields: headingFields(
+        'Optional. The cover can appear without a heading.',
+      ),
 
       preview: {
-        select: { title: 'title' },
+        select: {
+          title: 'title',
+        },
+
         prepare: ({ title }) => ({
           title: title || 'Project Cover',
           subtitle: 'Project cover image',
@@ -184,11 +232,11 @@ export const projectDetailSections = defineField({
       description: 'A diagram written in Mermaid.',
 
       fields: [
-        headingField('Optional. The diagram can appear without a heading.'),
+        ...headingFields('Optional. The diagram can appear without a heading.'),
 
         defineField({
           name: 'source',
-          title: 'Mermaid Source',
+          title: 'Mermaid Source (Spanish)',
           type: 'text',
           rows: 10,
           description:
@@ -197,10 +245,28 @@ export const projectDetailSections = defineField({
         }),
 
         defineField({
+          name: 'sourceEn',
+          title: 'Mermaid Source (English)',
+          type: 'text',
+          rows: 10,
+          description:
+            'Optional English version of the diagram. Add it when the diagram contains visible labels or accessibility text that needs translation.',
+          validation: (Rule) => Rule.custom(validateDiagramSource),
+        }),
+
+        defineField({
           name: 'caption',
-          title: 'Caption',
+          title: 'Caption (Spanish)',
           type: 'string',
           description: 'Optional context shown below the diagram.',
+        }),
+
+        defineField({
+          name: 'captionEn',
+          title: 'Caption (English)',
+          type: 'string',
+          description:
+            'Optional English caption. Falls back to the Spanish caption when empty.',
         }),
       ],
 
@@ -209,6 +275,7 @@ export const projectDetailSections = defineField({
           title: 'title',
           caption: 'caption',
         },
+
         prepare: ({ title, caption }) => ({
           title: title?.trim() || 'Diagram',
           subtitle: caption?.trim() || 'Mermaid diagram',
@@ -223,7 +290,7 @@ export const projectDetailSections = defineField({
       description: 'A sequence of related screenshots or design previews.',
 
       fields: [
-        headingField('Optional. Images can appear without a heading.'),
+        ...headingFields('Optional. Images can appear without a heading.'),
 
         defineField({
           name: 'images',
@@ -239,6 +306,7 @@ export const projectDetailSections = defineField({
           title: 'title',
           images: 'images',
         },
+
         prepare: ({ title, images }) => ({
           title: title || 'Image Group',
           subtitle: `${images?.length ?? 0} images`,
@@ -252,10 +320,15 @@ export const projectDetailSections = defineField({
       type: 'object',
       description: 'Places the Video Showcase in the reading order.',
 
-      fields: [headingField('Optional. Defaults to “El producto en uso”.')],
+      fields: headingFields(
+        'Optional. Uses the localized video heading when empty.',
+      ),
 
       preview: {
-        select: { title: 'title' },
+        select: {
+          title: 'title',
+        },
+
         prepare: ({ title }) => ({
           title: title || 'Video Showcase',
           subtitle: 'Media video',
@@ -278,12 +351,15 @@ export const projectDetailSections = defineField({
       type: 'object',
       description: 'Places the Image Gallery in the reading order.',
 
-      fields: [
-        headingField('Optional. Defaults to “Más vistas del producto”.'),
-      ],
+      fields: headingFields(
+        'Optional. Uses the localized gallery heading when empty.',
+      ),
 
       preview: {
-        select: { title: 'title' },
+        select: {
+          title: 'title',
+        },
+
         prepare: ({ title }) => ({
           title: title || 'Image Gallery',
           subtitle: 'Media gallery',
@@ -310,12 +386,15 @@ export const projectDetailSections = defineField({
       type: 'object',
       description: 'Places the Technology Groups in the reading order.',
 
-      fields: [
-        headingField('Optional. Defaults to “Tecnologías del proyecto”.'),
-      ],
+      fields: headingFields(
+        'Optional. Uses the localized technologies heading when empty.',
+      ),
 
       preview: {
-        select: { title: 'title' },
+        select: {
+          title: 'title',
+        },
+
         prepare: ({ title }) => ({
           title: title || 'Technologies',
           subtitle: 'Technology Groups',

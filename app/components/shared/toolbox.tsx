@@ -68,10 +68,15 @@ interface ToolboxGroup {
 
 interface ToolboxProps {
   groups: ToolboxGroup[];
+  moreLabel: string;
   variant?: ToolboxVariant;
 }
 
-export const Toolbox = ({ groups, variant = 'featured' }: ToolboxProps) => {
+export const Toolbox = ({
+  groups,
+  moreLabel,
+  variant = 'featured',
+}: ToolboxProps) => {
   const available = new Set(
     groups.flatMap(({ technologies }) => technologies.map(({ name }) => name)),
   );
@@ -153,7 +158,7 @@ export const Toolbox = ({ groups, variant = 'featured' }: ToolboxProps) => {
             triggerClassName="min-h-11 w-fit gap-[0.45rem] text-[0.83rem] font-normal text-muted-foreground"
             label={
               <>
-                Más herramientas
+                {moreLabel}
                 <span className="text-[0.72rem] text-muted-foreground tabular-nums">
                   +{remainingCount}
                 </span>

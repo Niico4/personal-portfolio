@@ -22,7 +22,7 @@ export const profileType = defineType({
   fields: [
     defineField({
       name: 'professionalTitle',
-      title: 'Professional Title',
+      title: 'Professional Title (Spanish)',
       type: 'string',
       group: 'identity',
       description:
@@ -35,8 +35,18 @@ export const profileType = defineType({
     }),
 
     defineField({
+      name: 'professionalTitleEn',
+      title: 'Professional Title (English)',
+      type: 'string',
+      group: 'identity',
+      description:
+        'Optional English translation. Falls back to the Spanish title when empty.',
+      validation: (Rule) => Rule.max(80),
+    }),
+
+    defineField({
       name: 'aboutMeDescription',
-      title: 'Introduction',
+      title: 'Introduction (Spanish)',
       type: 'richText',
       group: 'identity',
       description:
@@ -46,18 +56,27 @@ export const profileType = defineType({
     }),
 
     defineField({
+      name: 'aboutMeDescriptionEn',
+      title: 'Introduction (English)',
+      type: 'richText',
+      group: 'identity',
+      description:
+        'Optional English translation. Falls back to the Spanish introduction when empty.',
+    }),
+
+    defineField({
       name: 'resume',
       title: 'Resume / CV',
       type: 'object',
       group: 'contact',
       description:
-        'Upload your resume or add a public link to show it in the portfolio.',
+        'Upload a PDF or add a public link for each language. Falls back to the Spanish resume when the English version is unavailable.',
+
       fields: [
         defineField({
           name: 'file',
-          title: 'Resume PDF',
+          title: 'Resume PDF (Spanish)',
           type: 'file',
-          description: 'Upload the PDF version of your resume.',
           options: {
             accept: 'application/pdf',
           },
@@ -65,12 +84,26 @@ export const profileType = defineType({
 
         defineField({
           name: 'externalUrl',
-          title: 'External URL',
+          title: 'External URL (Spanish)',
           type: 'url',
-          description:
-            'Public link to your resume if it is hosted somewhere else.',
+        }),
+
+        defineField({
+          name: 'fileEn',
+          title: 'Resume PDF (English)',
+          type: 'file',
+          options: {
+            accept: 'application/pdf',
+          },
+        }),
+
+        defineField({
+          name: 'externalUrlEn',
+          title: 'External URL (English)',
+          type: 'url',
         }),
       ],
+
       validation: (Rule) =>
         Rule.custom((resume) => {
           if (!resume) return true;
@@ -85,7 +118,7 @@ export const profileType = defineType({
           };
 
           if (!value.file?.asset?._ref && !value.externalUrl) {
-            return 'Add a PDF or external URL, or remove the empty resume field.';
+            return 'Add a Spanish PDF or external URL, or remove the empty resume field.';
           }
 
           return true;
@@ -99,6 +132,7 @@ export const profileType = defineType({
       group: 'contact',
       description:
         'Email, professional profiles and scheduling links shown in the portfolio.',
+
       fields: [
         defineField({
           name: 'email',
@@ -140,6 +174,7 @@ export const profileType = defineType({
             ),
         }),
       ],
+
       validation: (Rule) =>
         Rule.required().error('Add your contact information.'),
     }),
@@ -149,6 +184,7 @@ export const profileType = defineType({
     select: {
       professionalTitle: 'professionalTitle',
     },
+
     prepare({ professionalTitle }) {
       return {
         title: 'Profile',

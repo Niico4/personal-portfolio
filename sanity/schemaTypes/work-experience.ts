@@ -39,7 +39,7 @@ export const workExperienceType = defineType({
       type: 'string',
       group: 'overview',
       description:
-        'The company, client or project associated with this experience.',
+        'The company, client or project associated with this experience. Shared across languages.',
       validation: (Rule) =>
         Rule.required()
           .min(2)
@@ -54,18 +54,27 @@ export const workExperienceType = defineType({
       group: 'overview',
       description: 'Upload a square logo or brand symbol of the organization.',
       validation: (Rule) =>
-        Rule.required().error('Upload the organization logo.'),
+        Rule.required().assetRequired().error('Upload the organization logo.'),
     }),
 
     defineField({
       name: 'role',
-      title: 'Role',
+      title: 'Role (Spanish)',
       type: 'string',
       group: 'overview',
       description:
-        'The role you had in this experience. Example: Software Developer.',
+        'The role you had in this experience. Example: Desarrollador de software.',
       validation: (Rule) =>
         Rule.required().error('Enter the role for this experience.'),
+    }),
+
+    defineField({
+      name: 'roleEn',
+      title: 'Role (English)',
+      type: 'string',
+      group: 'overview',
+      description:
+        'Optional English translation. Falls back to the Spanish role when empty.',
     }),
 
     defineField({
@@ -135,7 +144,7 @@ export const workExperienceType = defineType({
 
     defineField({
       name: 'features',
-      title: 'Key Highlights',
+      title: 'Key Highlights (Spanish)',
       type: 'array',
       group: 'details',
       description:
@@ -147,6 +156,21 @@ export const workExperienceType = defineType({
       ],
       validation: (Rule) =>
         Rule.required().min(1).max(6).error('Add between 1 and 6 highlights.'),
+    }),
+
+    defineField({
+      name: 'featuresEn',
+      title: 'Key Highlights (English)',
+      type: 'array',
+      group: 'details',
+      description:
+        'Optional English translation. Add the same number of highlights as the Spanish list to mark the translation as complete.',
+      of: [
+        defineArrayMember({
+          type: 'string',
+        }),
+      ],
+      validation: (Rule) => Rule.max(6),
     }),
   ],
 

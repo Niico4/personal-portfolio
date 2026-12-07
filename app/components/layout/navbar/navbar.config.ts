@@ -1,13 +1,16 @@
 export const NAV_ITEMS = [
   {
-    label: 'Inicio',
+    key: 'home',
     href: '/',
   },
   {
-    label: 'Proyectos',
+    key: 'projects',
     href: '/projects',
   },
-  { label: 'Servicios', href: '/services' },
+  {
+    key: 'services',
+    href: '/services',
+  },
 ] as const;
 
 export type NavItem = (typeof NAV_ITEMS)[number];

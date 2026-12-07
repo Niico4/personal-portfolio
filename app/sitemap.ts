@@ -1,25 +1,50 @@
 import type { MetadataRoute } from 'next';
 
-import { getProjectList } from '@/sanity/lib/fetchers/project.fetcher';
+import { routing } from '@/i18n/routing';
 
 import { SEO_CONFIG } from './config/seo.config';
-import { getAbsoluteUrl } from './utils/seo/get-absolute-url';
+import { getHomeContent } from './lib/get-home-content';
+import { getPageAlternates } from './utils/seo/get-page-alternates';
+
+const createEntries = (
+  path: string,
+  isEnglishComplete: boolean,
+): MetadataRoute.Sitemap => {
+  const locales = isEnglishComplete ? routing.locales : [routing.defaultLocale];
+
+  const { entries, languages } = getPageAlternates(path, locales);
+
+  return entries.map(({ url }) => ({
+    url,
+    alternates: { languages },
+  }));
+};
 
 const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   if (!SEO_CONFIG.indexingEnabled) {
     return [];
   }
 
-  const projects = await getProjectList();
+  const { projects, isEnglishComplete } = await getHomeContent(
+    routing.defaultLocale,
+  );
 
   return [
-    { url: getAbsoluteUrl('/') },
-    { url: getAbsoluteUrl('/projects') },
-    { url: getAbsoluteUrl('/services') },
+    ...createEntries('/', isEnglishComplete),
 
-    ...projects.map(({ slug }) => ({
-      url: getAbsoluteUrl(`/projects/${slug}`),
-    })),
+    ...createEntries(
+      '/projects',
+      projects.every(({ isEnglishComplete }) => isEnglishComplete),
+    ),
+
+    ...createEntries('/services', true),
+
+    ...projects.flatMap(({ slug, isDetailEnglishComplete }) =>
+      createEntries(
+        `/projects/${encodeURIComponent(slug)}`,
+        isDetailEnglishComplete,
+      ),
+    ),
   ];
 };
 
