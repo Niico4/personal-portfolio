@@ -38,10 +38,12 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: SEO_CONFIG.author.name,
     publisher: SEO_CONFIG.author.name,
 
-    robots: {
-      index: SEO_CONFIG.indexingEnabled,
-      follow: SEO_CONFIG.indexingEnabled,
-    },
+    robots: SEO_CONFIG.indexingEnabled
+      ? undefined
+      : {
+          index: false,
+          follow: false,
+        },
 
     openGraph: {
       type: 'website',
