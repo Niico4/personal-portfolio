@@ -13,10 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: t('badge'),
-    robots: {
-      index: false,
-      follow: false,
-    },
+    description: t('description'),
   };
 }
 
