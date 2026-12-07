@@ -27,12 +27,17 @@ interface ProjectCoverMedia {
   iconURL: string | null;
 }
 
-export interface ProjectListItem {
+interface ProjectBase {
   id: string;
   title: string;
   slug: string;
   shortDescription: string;
   media: ProjectCoverMedia;
+}
+
+export interface ProjectListItem extends ProjectBase {
+  isEnglishComplete: boolean;
+  isDetailEnglishComplete: boolean;
 }
 
 interface ProjectMedia extends ProjectCoverMedia {
@@ -43,7 +48,7 @@ interface ProjectMedia extends ProjectCoverMedia {
   figmaUrl: string | null;
 }
 
-export interface ProjectType extends ProjectListItem {
+export interface ProjectType extends ProjectBase {
   description: PortableTextBlock[];
   technologyGroups: SkillGroupType[];
   media: ProjectMedia;
@@ -110,4 +115,5 @@ export type DetailSection =
 export interface ProjectDetailType extends ProjectType {
   detailCover: DetailCover | null;
   detailSections: DetailSection[];
+  isDetailEnglishComplete: boolean;
 }

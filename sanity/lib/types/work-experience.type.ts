@@ -8,4 +8,5 @@ export interface WorkExperienceType {
   isCurrentPosition: boolean;
   isFreelance: boolean;
   features: string[];
+  isEnglishComplete: boolean;
 }

@@ -1,18 +1,14 @@
 'use client';
 
+import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 const TIME_ZONE = 'America/Bogota';
 
-const timeFormatter = new Intl.DateTimeFormat('es-CO', {
-  timeZone: TIME_ZONE,
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  hourCycle: 'h23',
-});
+export const LocalTime = () => {
+  const t = useTranslations('Nav');
+  const format = useFormatter();
 
-export function LocalTime() {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -27,15 +23,25 @@ export function LocalTime() {
 
   return (
     <div className="flex items-center gap-2 text-xs whitespace-nowrap text-fg-subtle">
+      <span className="sr-only">{t('localTime')}: </span>
+
       <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
 
-      <span>Bogotá, CO</span>
+      <span aria-hidden="true">Bogotá, CO</span>
 
       <span aria-hidden="true">·</span>
 
       <time dateTime={now?.toISOString()} className="font-mono tabular-nums">
-        {now ? timeFormatter.format(now) : '--:--:--'}
+        {now
+          ? format.dateTime(now, {
+              timeZone: TIME_ZONE,
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hourCycle: 'h23',
+            })
+          : '--:--:--'}
       </time>
     </div>
   );
-}
+};

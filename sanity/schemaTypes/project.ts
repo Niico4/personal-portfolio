@@ -51,7 +51,7 @@ export const projectType = defineType({
       type: 'string',
       group: 'overview',
       description:
-        'The public name of the project. Used in cards, headings and metadata.',
+        'The public name of the project, shared across languages. Used in cards, headings and metadata.',
       validation: (Rule) => Rule.required().min(2).max(100),
     }),
 
@@ -60,7 +60,8 @@ export const projectType = defineType({
       title: 'URL Slug',
       type: 'slug',
       group: 'overview',
-      description: 'Used in the project URL. Only change it when necessary.',
+      description:
+        'Used in the project URL and shared across languages. Only change it when necessary.',
       options: {
         source: 'title',
         maxLength: 96,
@@ -70,7 +71,7 @@ export const projectType = defineType({
 
     defineField({
       name: 'shortDescription',
-      title: 'Short Description',
+      title: 'Short Description (Spanish)',
       type: 'text',
       group: 'overview',
       rows: 3,
@@ -80,13 +81,33 @@ export const projectType = defineType({
     }),
 
     defineField({
+      name: 'shortDescriptionEn',
+      title: 'Short Description (English)',
+      type: 'text',
+      group: 'overview',
+      rows: 3,
+      description:
+        'Optional English translation. Falls back to the Spanish description when empty.',
+      validation: (Rule) => Rule.max(220),
+    }),
+
+    defineField({
       name: 'description',
-      title: 'Project Description',
+      title: 'Project Description (Spanish)',
       type: 'richText',
       group: 'overview',
       description:
         'Explain the context, your contribution, the decisions you made and what you built.',
       validation: (Rule) => Rule.required().min(1),
+    }),
+
+    defineField({
+      name: 'descriptionEn',
+      title: 'Project Description (English)',
+      type: 'richText',
+      group: 'overview',
+      description:
+        'Optional English translation. Falls back to the Spanish description when empty.',
     }),
 
     projectDetailSections,
@@ -98,19 +119,29 @@ export const projectType = defineType({
       group: 'technologies',
       description:
         'Organize the technologies and tools used in the project into meaningful groups.',
+
       of: [
         defineArrayMember({
           name: 'technologyGroup',
           title: 'Technology Group',
           type: 'object',
+
           fields: [
             defineField({
               name: 'name',
-              title: 'Group Name',
+              title: 'Group Name (Spanish)',
               type: 'string',
               description:
-                'Example: Frontend, Backend & Data, Design or Tools.',
+                'Example: Frontend, Backend y datos, Diseño or Herramientas.',
               validation: (Rule) => Rule.required(),
+            }),
+
+            defineField({
+              name: 'nameEn',
+              title: 'Group Name (English)',
+              type: 'string',
+              description:
+                'Optional English translation. Falls back to the Spanish group name when empty.',
             }),
 
             defineField({
@@ -152,6 +183,7 @@ export const projectType = defineType({
       type: 'object',
       group: 'media',
       description: 'Manage visual assets, project showcases and public links.',
+
       validation: (Rule) =>
         Rule.required().custom((media) => {
           const value = media as
@@ -187,13 +219,15 @@ export const projectType = defineType({
           type: 'image',
           description:
             'Optional image for the project detail page. Falls back to the Cover Image. Crop it to choose the detail shown; the enlarged view uses the original image.',
+
           options: {
             hotspot: true,
           },
+
           fields: [
             defineField({
               name: 'alt',
-              title: 'Alternative Text',
+              title: 'Alternative Text (Spanish)',
               type: 'string',
               description: 'Describe what the detail cover shows.',
               validation: (Rule) =>
@@ -209,10 +243,26 @@ export const projectType = defineType({
             }),
 
             defineField({
+              name: 'altEn',
+              title: 'Alternative Text (English)',
+              type: 'string',
+              description:
+                'Optional English alternative text. Falls back to the Spanish text when empty.',
+            }),
+
+            defineField({
               name: 'caption',
-              title: 'Caption',
+              title: 'Caption (Spanish)',
               type: 'string',
               description: 'Optional context shown under the image.',
+            }),
+
+            defineField({
+              name: 'captionEn',
+              title: 'Caption (English)',
+              type: 'string',
+              description:
+                'Optional English caption. Falls back to the Spanish caption when empty.',
             }),
           ],
         }),

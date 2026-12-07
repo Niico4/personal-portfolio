@@ -18,9 +18,10 @@ type CopyButtonProps = Omit<
   | 'aria-labelledby'
 > & {
   value: string;
-  label?: string;
-  copiedLabel?: string;
-  errorMessage?: string;
+  label: string;
+  copiedLabel: string;
+  copiedStatus: string;
+  errorMessage: string;
 };
 
 type CopyFeedback = {
@@ -28,9 +29,10 @@ type CopyFeedback = {
 };
 
 export const CopyButton = ({
-  copiedLabel = 'Copiado',
-  errorMessage = 'No se pudo copiar al portapapeles.',
-  label = 'Copiar',
+  copiedLabel,
+  copiedStatus,
+  errorMessage,
+  label,
   value,
   'aria-label': ariaLabel = label,
   ...props
@@ -113,7 +115,7 @@ export const CopyButton = ({
             : 'sr-only'
         }
       >
-        {isCopied && 'Copiado al portapapeles.'}
+        {isCopied && copiedStatus}
         {hasError && errorMessage}
       </span>
     </>

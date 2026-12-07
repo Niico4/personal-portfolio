@@ -1,23 +1,28 @@
 import type { Metadata } from 'next';
 
 import { SEO_CONFIG } from '@/config/seo.config';
+import { getPathname } from '@/i18n/navigation';
+import { type Locale, routing } from '@/i18n/routing';
 
 import { getAbsoluteUrl } from './get-absolute-url';
+import { getPageAlternates } from './get-page-alternates';
 
 type SeoPath = `/${string}`;
 
 export type SeoImage = {
   url: string;
-  alt: string;
+  alt?: string;
   width?: number;
   height?: number;
   type?: string;
 };
 
 type CreatePageMetadataParams = {
+  locale: Locale;
   title: string;
   description: string;
   path: SeoPath;
+  availableLocales?: readonly Locale[];
   socialTitle?: string;
   socialDescription?: string;
   image?: SeoImage;
@@ -27,9 +32,11 @@ type CreatePageMetadataParams = {
 };
 
 export const createPageMetadata = ({
+  locale,
   title,
   description,
   path,
+  availableLocales = routing.locales,
   socialTitle = title,
   socialDescription = description,
   image = SEO_CONFIG.defaultImage,
@@ -37,13 +44,22 @@ export const createPageMetadata = ({
   noIndex = false,
   openGraphType = 'website',
 }: CreatePageMetadataParams): Metadata => {
-  const shouldIndex = SEO_CONFIG.indexingEnabled && !noIndex;
-  const canonicalUrl = getAbsoluteUrl(path);
+  const isAvailable = availableLocales.includes(locale);
+  const shouldIndex = SEO_CONFIG.indexingEnabled && !noIndex && isAvailable;
+
+  const canonicalUrl = getAbsoluteUrl(getPathname({ href: path, locale }));
+
+  const { languages } = getPageAlternates(path, availableLocales);
 
   const socialImage = {
     ...image,
     url: getAbsoluteUrl(image.url),
+    alt: image.alt ?? title,
   };
+
+  const alternateLocales = availableLocales
+    .filter((availableLocale) => availableLocale !== locale)
+    .map((availableLocale) => SEO_CONFIG.openGraphLocale[availableLocale]);
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -52,6 +68,7 @@ export const createPageMetadata = ({
 
     alternates: {
       canonical: canonicalUrl,
+      ...(shouldIndex && { languages }),
     },
 
     robots: {
@@ -70,7 +87,8 @@ export const createPageMetadata = ({
 
     openGraph: {
       type: openGraphType,
-      locale: SEO_CONFIG.locale,
+      locale: SEO_CONFIG.openGraphLocale[locale],
+      alternateLocale: alternateLocales,
       siteName: SEO_CONFIG.siteName,
       url: canonicalUrl,
       title: socialTitle,

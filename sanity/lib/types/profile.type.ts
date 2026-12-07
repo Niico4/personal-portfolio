@@ -4,14 +4,15 @@ export interface ProfileType {
   aboutMeDescription: PortableTextBlock[] | null;
   professionalTitle: string;
   contact: Contact;
-  resume: Resume;
+  resume: Resume | null;
+  isEnglishComplete: boolean;
 }
 
 interface Contact {
   email: string;
   githubUrl: string | null;
   linkedinUrl: string | null;
-  bookingUrl?: string | null;
+  bookingUrl: string | null;
 }
 
 interface Resume {

@@ -29,10 +29,17 @@ interface MouseDragState {
   step: number;
 }
 
+export interface CarouselLabels {
+  roleDescription: string;
+  itemRoleDescription: string;
+  itemPosition: (index: number, count: number) => string;
+}
+
 interface CarouselContextValue {
   viewportRef: RefObject<HTMLDivElement | null>;
   activeIndex: number;
   itemCount: number;
+  labels: CarouselLabels;
   canScrollPrev: boolean;
   canScrollNext: boolean;
   syncIndex: () => void;
@@ -47,6 +54,7 @@ interface CarouselContextValue {
 
 export type CarouselProps = ComponentProps<'section'> & {
   itemCount: number;
+  labels: CarouselLabels;
   'aria-label': string;
 };
 
@@ -58,9 +66,10 @@ export type CarouselItemProps = ComponentProps<'div'> & {
 
 export type CarouselControlProps = Omit<
   ComponentProps<typeof Button>,
-  'children' | 'onClick'
+  'children' | 'onClick' | 'aria-label'
 > & {
   instant?: boolean;
+  'aria-label': string;
 };
 
 const CarouselContext = createContext<CarouselContextValue | null>(null);
@@ -96,6 +105,7 @@ export const useCarousel = () => {
 
 export const Carousel = ({
   itemCount,
+  labels,
   className,
   children,
   onKeyDown,
@@ -209,6 +219,7 @@ export const Carousel = ({
         viewportRef,
         activeIndex,
         itemCount,
+        labels,
         canScrollPrev,
         canScrollNext,
         syncIndex,
@@ -221,7 +232,7 @@ export const Carousel = ({
       <section
         {...props}
         data-slot="carousel"
-        aria-roledescription="carrusel"
+        aria-roledescription={labels.roleDescription}
         className={cn('relative min-w-0', className)}
         onKeyDown={(event) => {
           onKeyDown?.(event);
@@ -404,7 +415,7 @@ export const CarouselItem = ({
   className,
   ...props
 }: CarouselItemProps) => {
-  const { activeIndex, itemCount } = useCarousel();
+  const { activeIndex, itemCount, labels } = useCarousel();
 
   const isActive = index === activeIndex;
 
@@ -413,8 +424,8 @@ export const CarouselItem = ({
       {...props}
       data-slot="carousel-item"
       role="group"
-      aria-roledescription="diapositiva"
-      aria-label={`${index + 1} de ${itemCount}`}
+      aria-roledescription={labels.itemRoleDescription}
+      aria-label={labels.itemPosition(index + 1, itemCount)}
       aria-hidden={!isActive}
       inert={!isActive}
       className={cn(
@@ -452,7 +463,6 @@ const CarouselControl = ({
 
   return (
     <Button
-      aria-label={isPrevious ? 'Anterior' : 'Siguiente'}
       {...props}
       data-slot={`carousel-${direction}`}
       type="button"
