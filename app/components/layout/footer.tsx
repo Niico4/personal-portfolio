@@ -12,7 +12,7 @@ export const Footer = async () => {
       <Separator className="bg-border/50" />
 
       <div className="space-y-3">
-        <p className="text-xs leading-relaxed text-fg-secondary">
+        <p className="text-xs leading-relaxed text-neutral-400">
           {t('designedBy')}
           <br />
           {t('refactor')}
@@ -20,9 +20,9 @@ export const Footer = async () => {
 
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="text-xs leading-relaxed">
-            <p className="text-fg-muted">{t('again')}</p>
+            <p className="text-neutral-500">{t('again')}</p>
 
-            <p className="font-display font-medium text-fg-default">
+            <p className="font-display font-medium text-neutral-200">
               — nicoo 🐐
             </p>
           </div>

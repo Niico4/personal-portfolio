@@ -87,7 +87,7 @@ export const SocialContent = ({ contact }: SocialContentProps) => {
               <button
                 type="button"
                 onClick={() => void copy(email)}
-                aria-label={t('copyEmail')}
+                aria-label={t('hero.contact.copyEmail')}
                 data-analytics-event="contact_clicked"
                 data-copied={isCopied ? '' : undefined}
                 className="inline cursor-pointer text-neutral-300 underline decoration-1 underline-offset-2 transition-colors hover:text-neutral-100 data-copied:text-green-400"
@@ -107,7 +107,7 @@ export const SocialContent = ({ contact }: SocialContentProps) => {
         }
       >
         {isCopied && common('copiedStatus')}
-        {hasError && email && t('copyEmailError', { email })}
+        {hasError && email && t('hero.contact.copyEmailError', { email })}
       </span>
     </>
   );

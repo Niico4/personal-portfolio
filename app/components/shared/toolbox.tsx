@@ -112,9 +112,9 @@ export const Toolbox = ({
           key={id}
           className="grid items-baseline gap-[0.1rem] min-[541px]:grid-cols-[9rem_minmax(0,1fr)] min-[541px]:gap-2"
         >
-          <dt className="text-[0.8rem] text-muted-foreground">{name}</dt>
+          <dt className="text-[0.8rem] text-neutral-500">{name}</dt>
 
-          <dd className="text-[0.9rem] leading-[1.55] text-pretty text-neutral-200">
+          <dd className="text-[0.9rem] leading-[1.55] text-pretty text-neutral-300">
             {names.join(' · ')}
           </dd>
         </div>
@@ -130,7 +130,7 @@ export const Toolbox = ({
             <li
               key={name}
               style={{ '--tool-color': color } as CSSProperties}
-              className="group/tool flex min-h-20 flex-col items-center justify-center gap-[0.6rem] text-[0.82rem] text-neutral-200"
+              className="group/tool flex min-h-20 flex-col items-center justify-center gap-[0.6rem] text-[0.82rem] text-neutral-300"
             >
               <Mark
                 aria-hidden="true"
@@ -155,11 +155,11 @@ export const Toolbox = ({
           <Collapsible
             chevronAtStart
             chevronSize={14}
-            triggerClassName="min-h-11 w-fit gap-[0.45rem] text-[0.83rem] font-normal text-muted-foreground"
+            triggerClassName="min-h-11 w-fit gap-[0.45rem] text-[0.83rem] font-normal text-neutral-400"
             label={
               <>
                 {moreLabel}
-                <span className="text-[0.72rem] text-muted-foreground tabular-nums">
+                <span className="text-[0.72rem] text-neutral-400 tabular-nums">
                   +{remainingCount}
                 </span>
               </>

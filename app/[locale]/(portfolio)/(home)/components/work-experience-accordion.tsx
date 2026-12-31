@@ -14,7 +14,7 @@ interface WorkExperienceItemProps {
 }
 
 export const WorkExperienceItem = ({ experience }: WorkExperienceItemProps) => {
-  const t = useTranslations('Home');
+  const t = useTranslations('Home.experience');
   const format = useFormatter();
 
   const {
@@ -67,11 +67,11 @@ export const WorkExperienceItem = ({ experience }: WorkExperienceItemProps) => {
 
           <span className="flex min-w-0 flex-col gap-0.5 text-left">
             <span className="flex flex-wrap items-baseline gap-x-1.5">
-              <span className="text-sm font-medium text-fg-default group-hover/experience:text-fg-strong group-focus-visible/experience:text-fg-strong motion-safe:transition-colors motion-safe:duration-150 sm:text-base">
+              <span className="text-sm font-medium text-neutral-300 group-hover/experience:text-neutral-100 group-focus-visible/experience:text-neutral-100 motion-safe:transition-colors motion-safe:duration-150 sm:text-base">
                 {organizationName}
               </span>
 
-              <span className="inline-flex items-center gap-1 text-xs text-fg-muted sm:text-[13px]">
+              <span className="inline-flex items-center gap-1 text-xs text-neutral-500 sm:text-sm">
                 <span>
                   / <time dateTime={startDate}>{formatDate(startDate)}</time>
                 </span>
@@ -109,7 +109,7 @@ export const WorkExperienceItem = ({ experience }: WorkExperienceItemProps) => {
               </span>
             </span>
 
-            <span className="text-xs leading-normal text-fg-subtle sm:text-sm">
+            <span className="text-xs leading-normal text-neutral-400 sm:text-sm">
               {role}
               {isFreelance && ' · Freelance'}
             </span>
@@ -118,7 +118,7 @@ export const WorkExperienceItem = ({ experience }: WorkExperienceItemProps) => {
       </AccordionTrigger>
 
       <AccordionContent>
-        <ul className="ml-[clamp(0.35rem,3vw,2.25rem)] max-w-[62ch] list-disc space-y-2 pt-4 pb-1 pl-4 text-[13px] leading-normal font-normal text-fg-secondary marker:text-fg-muted motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.22,0.72,0.24,1)] motion-safe:group-data-ending-style/accordion-panel:-translate-y-0.75 motion-safe:group-data-starting-style/accordion-panel:-translate-y-0.75 sm:text-sm">
+        <ul className="ml-[clamp(0.35rem,3vw,2.25rem)] max-w-[62ch] list-disc space-y-2 pt-4 pb-1 pl-4 text-[13px] leading-normal font-normal text-neutral-400 marker:text-neutral-500 motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.22,0.72,0.24,1)] motion-safe:group-data-ending-style/accordion-panel:-translate-y-0.75 motion-safe:group-data-starting-style/accordion-panel:-translate-y-0.75 sm:text-sm">
           {features.map((feature) => (
             <li key={feature}>{feature}</li>
           ))}
