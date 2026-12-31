@@ -42,11 +42,7 @@ export const HomeView = async () => {
         />
       )}
 
-      <HeroSection
-        aboutMeDescription={profile.aboutMeDescription}
-        professionalTitle={profile.professionalTitle}
-        contact={profile.contact}
-      />
+      <HeroSection contact={profile.contact} />
 
       <section aria-labelledby="work" className="border-t border-border">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-[0.85rem]">

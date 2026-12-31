@@ -23,7 +23,7 @@
   },
   "Common": {
     "moreTools": "Más herramientas",
-    "copied": "Copiado",
+    "copied": "copiado",
     "copy": "Copiar",
     "copyError": "No se pudo copiar al portapapeles.",
     "copiedStatus": "Copiado al portapapeles.",
@@ -56,6 +56,15 @@
     "fallbackNotice": "Esta página aún no está disponible en inglés. Se muestra la versión en español."
   },
   "Home": {
+    "hero": {
+      "introduction": "Llevo más de 3 años desarrollando para la web. <highlight>El frontend sigue siendo mi parte favorita.</highlight>",
+      "description": "Me gusta tanto diseñar en Figma como llevar mis ideas al código. A veces paso más tiempo ajustando un <pixel>píxel</pixel> del que debería.",
+      "contact": {
+        "socialAndEmail": "<text>Encuéntrame en</text> <socials></socials> <text>o por <email>correo</email>.</text>",
+        "socialOnly": "<text>Encuéntrame en</text> <socials>.</socials>",
+        "emailOnly": "<text>Escríbeme por <email>correo</email>.</text>"
+      }
+    },
     "projectsTitle": "Selección de proyectos",
     "viewArchive": "Ver archivo",
     "toolboxTitle": "Mi caja de herramientas",

@@ -3,7 +3,7 @@
   "portless": {
     "name": "portfolio"
   },
-  "version": "5.0.0",
+  "version": "5.1.0",
   "description": "my portfolio :b",
   "author": "Nicolás Garzón (https://github.com/niico4)",
   "private": true,
@@ -39,6 +39,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
+    "@svgr/webpack": "8.1.0",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.10",
     "@types/react": "19.3.2",

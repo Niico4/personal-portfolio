@@ -2,18 +2,15 @@ import Image from 'next/image';
 
 import { cn } from '@/lib/utils';
 
-import styles from '../header/header.module.css';
 import inspector from '../inspector/inspector.module.css';
 import { InspectorOverlay } from '../inspector/inspector-overlay';
 import intro from '../intro/hero-intro.module.css';
+import styles from './header.module.css';
+import { LocalTime } from './local-time';
 
 const AVATAR_IMAGE = '/avatar-circle-light-512.webp';
 
-interface HeaderProps {
-  professionalTitle: string;
-}
-
-export const Header = ({ professionalTitle }: HeaderProps) => {
+export const Header = () => {
   return (
     <header
       id="header"
@@ -21,28 +18,28 @@ export const Header = ({ professionalTitle }: HeaderProps) => {
     >
       <Image
         src={AVATAR_IMAGE}
-        width={72}
-        height={72}
+        width={56}
+        height={56}
         alt=""
         loading="eager"
-        className="h-auto w-(--avatar-size) shrink-0"
+        className="size-(--avatar-size) shrink-0 object-cover"
       />
 
       <span aria-hidden="true" className={intro.gapMeasure}>
         gap
       </span>
 
-      <div className={cn('min-w-0', intro.typeBlock)}>
-        <h1
+      <div className={cn('flex min-w-0 flex-col', intro.typeBlock)}>
+        <h2
           id="nombre"
-          className="font-display text-[clamp(1.65rem,5.8vw,2.7rem)] leading-[1.04] font-semibold tracking-[-0.04em]"
+          className="font-display text-xl font-semibold tracking-[-0.053em] text-neutral-50 md:text-2xl"
         >
-          Nicolás Garzón
-        </h1>
+          Nicolás
+        </h2>
 
-        <p className="mt-1 text-[0.93rem] text-fg-secondary">
-          {professionalTitle}
-        </p>
+        <div className="-mt-1 flex">
+          <LocalTime />
+        </div>
       </div>
 
       <InspectorOverlay />
