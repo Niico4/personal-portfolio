@@ -2,11 +2,11 @@ import { IconArrowRight } from '@tabler/icons-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Toolbox } from '@/components/shared/toolbox';
-import { buttonVariants } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { getHomeContent } from '@/lib/get-home-content';
 
 import { ProjectCard } from './components/project-card';
+import { ProjectsCarousel } from './components/projects-carousel';
 import { ContactSection } from './sections/contact-section';
 import { ExperienceSection } from './sections/experience-section';
 import { HeroSection } from './sections/hero-section';
@@ -33,50 +33,36 @@ export const HomeView = async () => {
         </p>
       )}
 
-      {featuredProjects.some(({ media }) => media.coverURL) && (
-        <link
-          rel="preload"
-          as="image"
-          href="/patterns/project-cover.svg"
-          fetchPriority="high"
-        />
-      )}
-
       <HeroSection contact={profile.contact} />
 
-      <section aria-labelledby="work" className="border-t border-border">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-[0.85rem]">
-          <h2
-            id="work"
-            className="font-display text-[clamp(1.22rem,3vw,1.55rem)] leading-tight font-semibold tracking-[-0.04em] text-balance"
-          >
-            {t('projectsTitle')}
+      <section
+        aria-labelledby="work"
+        className="mt-4 flex min-w-0 flex-col gap-4"
+      >
+        <div className="flex items-center justify-between">
+          <h2 id="work" className="section-title">
+            {t('projects.title')}
           </h2>
 
           <Link
             href="/projects"
-            className={buttonVariants({
-              variant: 'ghost',
-              size: 'sm',
-              radius: 'full',
-              className: '-mr-2 font-normal text-fg-secondary max-sm:px-2',
-            })}
+            className="group/button inline-flex shrink-0 items-center gap-1.5 text-xs text-neutral-400 transition-colors hover:text-neutral-300 md:text-sm"
           >
-            {t('viewArchive')}
+            {t('projects.viewAll')}
 
             <IconArrowRight
               aria-hidden="true"
-              stroke={1.5}
-              className="size-3.5 button-icon-right"
+              stroke={1.2}
+              className="size-4 shrink-0 button-icon-right"
             />
           </Link>
         </div>
 
-        <div className="grid w-full grid-cols-1 gap-x-5 gap-y-[2.15rem] min-[720px]:grid-cols-2">
+        <ProjectsCarousel>
           {featuredProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
-        </div>
+        </ProjectsCarousel>
       </section>
 
       <ExperienceSection jobs={jobs} resume={profile.resume} />

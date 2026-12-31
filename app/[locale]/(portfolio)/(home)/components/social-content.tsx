@@ -90,7 +90,7 @@ export const SocialContent = ({ contact }: SocialContentProps) => {
                 aria-label={t('copyEmail')}
                 data-analytics-event="contact_clicked"
                 data-copied={isCopied ? '' : undefined}
-                className="inline cursor-pointer text-neutral-200 underline decoration-1 underline-offset-2 transition-colors hover:text-neutral-100 data-copied:text-green-400"
+                className="inline cursor-pointer text-neutral-300 underline decoration-1 underline-offset-2 transition-colors hover:text-neutral-100 data-copied:text-green-400"
               >
                 {isCopied ? common('copied') : chunks}
               </button>

@@ -65,8 +65,11 @@
         "emailOnly": "<text>Escríbeme por <email>correo</email>.</text>"
       }
     },
-    "projectsTitle": "Selección de proyectos",
-    "viewArchive": "Ver archivo",
+    "projects": {
+      "title": "Proyectos",
+      "viewAll": "Ver todos",
+      "slideLabel": "Ver proyecto {index} de {total}"
+    },
     "toolboxTitle": "Mi caja de herramientas",
     "contactAria": "Contacto y recursos",
     "copyEmail": "Copiar correo",

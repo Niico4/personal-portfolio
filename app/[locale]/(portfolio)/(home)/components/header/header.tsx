@@ -32,7 +32,7 @@ export const Header = () => {
       <div className={cn('flex min-w-0 flex-col', intro.typeBlock)}>
         <h2
           id="nombre"
-          className="font-display text-xl font-semibold tracking-[-0.053em] text-neutral-50 md:text-2xl"
+          className="font-display text-xl font-semibold tracking-[-0.053em] text-neutral-200 md:text-2xl"
         >
           Nicolás
         </h2>

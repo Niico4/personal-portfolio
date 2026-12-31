@@ -32,7 +32,7 @@ export const HeroSection = async ({ contact }: HeroSectionProps) => {
         <h1 className="text-xl tracking-[-0.018em] text-neutral-400 md:text-3xl md:text-balance">
           {t.rich('hero.introduction', {
             highlight: (chunks) => (
-              <span className="text-neutral-200">{chunks}</span>
+              <span className="text-neutral-300">{chunks}</span>
             ),
           })}
         </h1>

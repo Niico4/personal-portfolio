@@ -97,9 +97,7 @@ const contentComponents: PortableTextComponents = {
 
     em: ({ children }) => <em className="italic">{children}</em>,
 
-    underline: ({ children }) => (
-      <span className="underline underline-brand">{children}</span>
-    ),
+    underline: ({ children }) => <span className="underline">{children}</span>,
 
     'strike-through': ({ children }) => (
       <del className="decoration-current">{children}</del>

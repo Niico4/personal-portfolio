@@ -66,8 +66,11 @@
         "emailOnly": "<text>Drop me an <email>email</email>.</text>"
       }
     },
-    "projectsTitle": "Selected projects",
-    "viewArchive": "View archive",
+    "projects": {
+      "title": "Projects",
+      "viewAll": "View all",
+      "slideLabel": "View project {index} of {total}"
+    },
     "toolboxTitle": "My toolbox",
     "contactAria": "Contact and resources",
     "copyEmail": "Copy email",
