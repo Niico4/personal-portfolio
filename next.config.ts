@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
+
   images: {
     remotePatterns: [
       {
@@ -18,6 +19,15 @@ const nextConfig: NextConfig = {
         hostname: 'cdn.sanity.io',
       },
     ],
+  },
+
+  turbopack: {
+    rules: {
+      '*.svg': {
+        loaders: ['@svgr/webpack'],
+        as: '*.js',
+      },
+    },
   },
 };
 

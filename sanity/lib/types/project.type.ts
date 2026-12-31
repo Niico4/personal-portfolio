@@ -31,6 +31,7 @@ interface ProjectBase {
   id: string;
   title: string;
   slug: string;
+  categoryLabel: string | null;
   shortDescription: string;
   media: ProjectCoverMedia;
 }

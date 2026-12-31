@@ -135,6 +135,7 @@ const PROJECT_SUMMARY_FIELDS = `
   "id": _id,
   title,
   "slug": slug.current,
+  "categoryLabel": ${localizedText('categoryLabel')},
   "shortDescription": ${localizedText('shortDescription')}
 `;
 

@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { usePathname } from '@/i18n/navigation';
 
 import { LanguageSwitcher } from './language-switcher';
-import { LocalTime } from './local-time';
 import { NAV_ITEMS } from './navbar.config';
 import { NavbarItem } from './navbar-item';
 
@@ -44,7 +43,6 @@ export const Navbar = () => {
       </nav>
 
       <div className="flex items-center gap-1 max-[520px]:col-start-2 max-[520px]:row-start-1">
-        <LocalTime />
         <LanguageSwitcher />
       </div>
     </header>

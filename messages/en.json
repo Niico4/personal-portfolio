@@ -23,7 +23,7 @@
   },
   "Common": {
     "moreTools": "More tools",
-    "copied": "Copied",
+    "copied": "copied",
     "copy": "Copy",
     "copyError": "Couldn't copy to the clipboard.",
     "copiedStatus": "Copied to the clipboard.",
@@ -56,8 +56,21 @@
     "fallbackNotice": "Some content is still in Spanish."
   },
   "Home": {
-    "projectsTitle": "Selected projects",
-    "viewArchive": "View archive",
+    "hero": {
+      "introduction": "I've been building for the web for over 3 years. <highlight>Frontend is still my favorite part.</highlight>",
+      "description": "I enjoy designing in Figma just as much as bringing my ideas to life in code. Sometimes I spend more time tweaking a <pixel>pixel</pixel> than I should.",
+
+      "contact": {
+        "socialAndEmail": "<text>Find me on</text> <socials></socials> <text>or drop me an <email>email</email>.</text>",
+        "socialOnly": "<text>Find me on</text> <socials>.</socials>",
+        "emailOnly": "<text>Drop me an <email>email</email>.</text>"
+      }
+    },
+    "projects": {
+      "title": "Projects",
+      "viewAll": "View all",
+      "slideLabel": "View project {index} of {total}"
+    },
     "toolboxTitle": "My toolbox",
     "contactAria": "Contact and resources",
     "copyEmail": "Copy email",

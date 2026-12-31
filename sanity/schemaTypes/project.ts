@@ -70,6 +70,26 @@ export const projectType = defineType({
     }),
 
     defineField({
+      name: 'categoryLabel',
+      title: 'Category Label (Spanish)',
+      type: 'string',
+      group: 'overview',
+      description:
+        'A short label describing the project domain. Example: Finanzas personales.',
+      validation: (Rule) => Rule.max(40),
+    }),
+
+    defineField({
+      name: 'categoryLabelEn',
+      title: 'Category Label (English)',
+      type: 'string',
+      group: 'overview',
+      description:
+        'Optional English translation. Falls back to the Spanish label when empty.',
+      validation: (Rule) => Rule.max(40),
+    }),
+
+    defineField({
       name: 'shortDescription',
       title: 'Short Description (Spanish)',
       type: 'text',
