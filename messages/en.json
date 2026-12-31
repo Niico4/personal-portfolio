@@ -63,7 +63,9 @@
       "contact": {
         "socialAndEmail": "<text>Find me on</text> <socials></socials> <text>or drop me an <email>email</email>.</text>",
         "socialOnly": "<text>Find me on</text> <socials>.</socials>",
-        "emailOnly": "<text>Drop me an <email>email</email>.</text>"
+        "emailOnly": "<text>Drop me an <email>email</email>.</text>",
+        "copyEmail": "Copy email",
+        "copyEmailError": "Couldn't copy. {email}"
       }
     },
     "projects": {
@@ -71,23 +73,18 @@
       "viewAll": "View all",
       "slideLabel": "View project {index} of {total}"
     },
+    "experience": {
+      "title": "Experience",
+      "resume": "Resume",
+      "downloadResume": "Download my resume",
+      "viewResume": "View my resume",
+      "present": "Present",
+      "until": "until"
+    },
     "toolboxTitle": "My toolbox",
-    "contactAria": "Contact and resources",
-    "copyEmail": "Copy email",
-    "copyEmailError": "Couldn't copy. {email}",
-    "experienceTitle": "Experience",
-    "resume": "Resume",
-    "downloadResume": "Download my resume",
-    "viewResume": "View my resume",
-    "contactTitle": "Let's talk.",
-    "contactDescription": "I like good ideas and tough problems. Tell me what you have in mind.",
-    "bookCall": "Book a call",
-    "writeLinkedIn": "Message on LinkedIn",
     "inspectorTitle": "Inspect alignment",
     "inspectorDone": "Alignment corrected.",
-    "inspectorOverlay": "0px · That's better :)",
-    "present": "Present",
-    "until": "to"
+    "inspectorOverlay": "0px · That's better :)"
   },
   "Projects": {
     "metadataTitle": "Projects",

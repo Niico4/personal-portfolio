@@ -19,7 +19,7 @@ export const HeroSection = async ({ contact }: HeroSectionProps) => {
     <section
       aria-labelledby="nombre"
       className={cn(
-        'flex flex-col gap-(--hero-gap) pt-[clamp(2.4rem,6vw,4.5rem)] pb-[clamp(2.75rem,6vw,4rem)] [--hero-gap:1rem] md:[--hero-gap:1.5rem]',
+        'flex flex-col gap-(--hero-gap) pt-[clamp(2.4rem,6vw,4.5rem)] [--hero-gap:1rem] md:[--hero-gap:1.5rem]',
         inspector.inspector,
         intro.hero,
       )}

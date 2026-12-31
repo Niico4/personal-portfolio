@@ -62,7 +62,9 @@
       "contact": {
         "socialAndEmail": "<text>Encuéntrame en</text> <socials></socials> <text>o por <email>correo</email>.</text>",
         "socialOnly": "<text>Encuéntrame en</text> <socials>.</socials>",
-        "emailOnly": "<text>Escríbeme por <email>correo</email>.</text>"
+        "emailOnly": "<text>Escríbeme por <email>correo</email>.</text>",
+        "copyEmail": "Copiar correo",
+        "copyEmailError": "No se pudo copiar. {email}"
       }
     },
     "projects": {
@@ -70,23 +72,18 @@
       "viewAll": "Ver todos",
       "slideLabel": "Ver proyecto {index} de {total}"
     },
+    "experience": {
+      "title": "Experiencia",
+      "resume": "Currículum",
+      "downloadResume": "Descargar mi currículum",
+      "viewResume": "Ver mi currículum",
+      "present": "Actualidad",
+      "until": "hasta"
+    },
     "toolboxTitle": "Mi caja de herramientas",
-    "contactAria": "Contacto y recursos",
-    "copyEmail": "Copiar correo",
-    "copyEmailError": "No se pudo copiar. {email}",
-    "experienceTitle": "Experiencia",
-    "resume": "Currículum",
-    "downloadResume": "Descargar mi currículum",
-    "viewResume": "Ver mi currículum",
-    "contactTitle": "¿Hablamos?",
-    "contactDescription": "Me gustan las buenas ideas y los problemas difíciles. Cuéntame qué tienes en mente.",
-    "bookCall": "Agendar una llamada",
-    "writeLinkedIn": "Escríbeme en LinkedIn",
     "inspectorTitle": "Inspeccionar la alineación",
     "inspectorDone": "Alineación corregida.",
-    "inspectorOverlay": "0px · Ahora sí :)",
-    "present": "Actualidad",
-    "until": "hasta"
+    "inspectorOverlay": "0px · Ahora sí :)"
   },
   "Projects": {
     "metadataTitle": "Proyectos",

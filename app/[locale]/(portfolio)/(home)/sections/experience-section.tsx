@@ -19,7 +19,7 @@ export const ExperienceSection = async ({
 }: ExperienceSectionProps) => {
   if (jobs.length === 0) return null;
 
-  const t = await getTranslations('Home');
+  const t = await getTranslations('Home.experience');
 
   const { fileUrl, externalUrl } = resume ?? {};
   const isResumeFile = Boolean(fileUrl);
@@ -31,14 +31,11 @@ export const ExperienceSection = async ({
   return (
     <section
       aria-labelledby="experiencia"
-      className="mt-[clamp(2.75rem,6vw,4rem)] border-t border-border pt-[1.45rem]"
+      className="flex min-w-0 flex-col gap-4"
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2
-          id="experiencia"
-          className="font-display text-[clamp(1.22rem,3vw,1.55rem)] leading-tight font-semibold tracking-[-0.04em]"
-        >
-          {t('experienceTitle')}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="experiencia" className="section-title">
+          {t('title')}
         </h2>
 
         {resumeHref && (
